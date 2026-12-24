@@ -1478,10 +1478,13 @@ body,
   color: #a33a2b;
 }
 @media (max-width: 640px) {
-  .p11-hero-stamp { top: -10px; right: -6px; padding: 0.3rem 0.55rem; }
+  /* clear of the name printed on the wrapper */
+  figure:has(> .p11-hero-stamp) { margin-top: 1.5rem; }
+  .p11-hero-stamp { top: -34px; right: -6px; padding: 0.3rem 0.55rem; }
   .p11-hero-stamp__lab { display: none; }
   .p11-hero-stamp__main { font-size: 0.8rem; }
-  .p11-hero-stamp__sub { font-size: 8px; }
+  .p11-hero-stamp__sub { font-size: 12px; letter-spacing: 0.02em; }
+  .p11-macros dt { font-size: 12px; letter-spacing: 0.04em; }
   .p11-macros dd { font-size: 1.25rem; }
 }
 
@@ -1577,6 +1580,9 @@ body,
   transition: color 0.18s ease;
 }
 .text-link:hover { color: #a33a2b; }
+/* on the dark green pages */
+.text-link--gold { color: #f3c98b; }
+.text-link--gold:hover { color: #f7d8a8; }
 
 /* consult / order cards in the closing section */
 .card-cta {
@@ -1832,7 +1838,7 @@ body,
     column-gap: 0.6rem;
     align-items: start;
   }
-  #question .hero-question-copy h1 { font-size: 1.8rem; line-height: 1.02; }
+  #question .hero-question-copy h1 { font-size: min(1.8rem, 7.4vw); line-height: 1.02; }
   #question .hero-question-copy > p { grid-column: 1 / -1; margin-top: 0.6rem; font-size: 0.95rem; }
   .hero-p11-strip {
     position: relative;
@@ -1863,32 +1869,42 @@ body,
     border-radius: 4px;
     background: #a33a2b;
     color: #f8f2e5;
-    font: 700 8px/1.2 "Space Mono", ui-monospace, monospace;
-    letter-spacing: 0.14em;
+    font: 700 12px/1.2 "Space Mono", ui-monospace, monospace;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
   }
   .hero-p11-strip > svg { display: none; }
-  /* name centred; the two spec lines sit side by side, left aligned */
-  .hero-p11-strip__text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 0.45rem; row-gap: 0.15rem; text-align: left; }
+  /* name centred; the spec lines stack underneath, left aligned */
+  .hero-p11-strip__text { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 0.15rem; text-align: left; }
   .hero-p11-strip__text b { grid-column: 1 / -1; text-align: center; }
-  .hero-p11-strip__sub { font-size: 0.6rem; line-height: 1.2; color: rgba(23, 59, 48, 0.85); }
+  .hero-p11-strip__sub { font-size: 0.75rem; line-height: 1.2; color: rgba(23, 59, 48, 0.85); }
   .hero-p11-strip__points { grid-column: 1 / -1; }
   .hero-p11-strip b { font: 500 0.95rem/1.1 var(--fl-font-serif, "Fraunces", Georgia, serif); color: #173b30; }
-  .hero-p11-strip__spec { font: 700 8.5px/1.25 var(--fl-font-mono, "Space Mono", ui-monospace, monospace); }
+  .hero-p11-strip__spec { font: 700 12px/1.25 var(--fl-font-mono, "Space Mono", ui-monospace, monospace); letter-spacing: -0.03em; }
   .hero-p11-strip__points {
     display: grid;
     flex-basis: 100%;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.15rem 0.4rem;
-    margin: 0.25rem 0 0;
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+    margin: 0.1rem 0 0;
     padding: 0;
     list-style: none;
-    font-size: 0.58rem;
-    line-height: 1.15;
+    font-size: 0.75rem;
+    line-height: 1.2;
     color: rgba(23, 59, 48, 0.82);
   }
-  .hero-p11-strip__points li { display: grid; grid-template-columns: 9px 1fr; gap: 0.2rem; align-items: start; }
-  .hero-p11-strip__points svg { display: block; width: 9px; height: 9px; margin-top: 1px; stroke-width: 3.5; color: #2f7d52; }
+  .hero-p11-strip__points li { display: grid; grid-template-columns: 11px 1fr; gap: 0.25rem; align-items: start; }
+  .hero-p11-strip__points svg { display: block; width: 11px; height: 11px; margin-top: 2px; stroke-width: 3.5; color: #2f7d52; }
+
+  /* very narrow phones: the headline and the Protein 11 card no longer fit side by side */
+  @media (max-width: 349px) {
+    #question .hero-question-copy { grid-template-columns: minmax(0, 1fr); }
+    #question .hero-question-copy h1 { font-size: 1.8rem; }
+    .hero-p11-strip { grid-row: auto; grid-column: 1; flex-direction: row; align-items: center; margin-top: 0.75rem; }
+    .hero-p11-strip img { width: 42%; }
+    .hero-p11-strip__text b { text-align: left; }
+    .mobile-action-bar { grid-template-columns: 1fr 1.2fr; }
+  }
 
   /* hero card: the equation flows as one wrapped line (see HypothesisExperiment.css) */
   .macro-eq__stage + .macro-eq__stage::before { margin-right: 0.25rem; }
@@ -2142,7 +2158,7 @@ body,
 .p11-price__main s { color: rgba(23, 59, 48, 0.45); text-decoration-thickness: 1.5px; }
 .p11-price__main strong { font-size: 1.9rem; font-weight: 500; color: var(--brick); letter-spacing: -0.02em; }
 .p11-price__main span { font-size: 1rem; color: rgba(23, 59, 48, 0.75); }
-.p11-price__terms { margin: 0.35rem 0 0; font: 700 11px var(--fl-font-mono, "Space Mono", ui-monospace, monospace); letter-spacing: 0.06em; text-transform: uppercase; color: rgba(23, 59, 48, 0.6); }
+.p11-price__terms { margin: 0.35rem 0 0; font: 700 12px var(--fl-font-mono, "Space Mono", ui-monospace, monospace); letter-spacing: 0.06em; text-transform: uppercase; color: rgba(23, 59, 48, 0.6); }
 /* consult offer: the two packages, then a link to the full journey */
 .service-offer__plans { display: grid; gap: 0.6rem; width: 100%; margin: 0.1rem 0 0.2rem; }
 .service-offer__plans p { display: grid; gap: 0.15rem; padding: 0.65rem 0.8rem; border-radius: 10px; background: #fff; box-shadow: 0 1px 2px rgba(23, 59, 48, 0.08), 0 6px 14px -10px rgba(23, 59, 48, 0.45); }

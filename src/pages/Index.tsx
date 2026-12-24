@@ -284,7 +284,7 @@ const Index = () => {
                         <GapBoard />
                         <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
                             <a href={BOOK_FIT_CALL} className="cta-btn cta-btn--gold">Book your free 20-min Fit Call <ArrowRight className="h-4 w-4" /></a>
-                            <a href="/consults" className="text-link text-[#f3c98b]">See the full journey and pricing <ArrowRight className="h-4 w-4" /></a>
+                            <a href="/consults" className="text-link text-link--gold">See the full journey and pricing <ArrowRight className="h-4 w-4" /></a>
                         </div>
                     </div>
                 </section>

@@ -417,18 +417,18 @@ const Consults = () => {
 
                 {/* close: the same call to action, so the phone action bar steps aside here */}
                 <section id="your-experiment" className="px-4 pb-4 sm:px-6 sm:pb-6 lg:px-8 lg:pb-8">
-                    <div className="paper-sheet nb-ruled mx-auto max-w-[1200px] px-5 py-12 text-center sm:px-10 lg:py-16">
+                    <div className="mx-auto max-w-[1200px] px-5 py-12 text-center text-[#f8f2e5] sm:px-10 lg:py-16">
                         <h2 className="cx-h2">Start with 20 minutes.</h2>
-                        <p className="cx-lede mx-auto">No plan, no pressure: just an honest answer on whether this is right for you.</p>
+                        <p className="cx-lede cx-lede--light mx-auto">No plan, no pressure: just an honest answer on whether this is right for you.</p>
                         <div className="cx-actions justify-center">
-                            <a href={BOOK_FIT_CALL} className="cta-btn">Book your free Fit Call <ArrowRight className="h-4 w-4" /></a>
-                            <a href="/" className="text-link">Back to The Food Lab</a>
+                            <a href={BOOK_FIT_CALL} className="cta-btn cta-btn--gold">Book your free Fit Call <ArrowRight className="h-4 w-4" /></a>
+                            <a href="/" className="text-link text-link--gold">Back to The Food Lab</a>
                         </div>
                     </div>
                 </section>
             </main>
             <SiteFooter />
-            <MobileActionBar />
+            <MobileActionBar lead="fit-call" />
         </div>
     );
 };

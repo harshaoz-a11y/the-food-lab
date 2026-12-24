@@ -17,6 +17,7 @@
   line-height: 1.45;
   color: rgba(23, 59, 48, 0.78);
 }
+.cx-lede--light { color: rgba(248, 242, 229, 0.82); }
 .cx-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.5rem; }
 .cx-h2 {
   margin-top: 0.7rem;
@@ -348,4 +349,13 @@
   .cx-stage__chev { width: 30px; height: 30px; }
   .cx-stage__chev svg { width: 17px; height: 17px; }
 }
-@media (max-width: 767px) { .cx-stage__name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.98rem; } }
+@media (max-width: 767px) {
+  /* full stage names: long ones take a second line */
+  .cx-stage__name { font-size: 0.98rem; text-wrap: balance; }
+  .cx-stage__head { column-gap: 0.5rem; }
+  .cx-stage__price { font-size: 0.88rem; }
+  /* small labels stay readable on a phone */
+  .cx-journey span, .cx-stage h4, .cx-stage__note, .cx-stage__when, .cx-stage__toggle, .cx-stage__keep span,
+  .cx-prices thead th, .cx-pricelist summary { font-size: 12px; }
+  .cx-stage h4, .cx-stage__keep span, .cx-prices thead th { letter-spacing: 0.08em; }
+}

@@ -107,7 +107,8 @@ export function SiteFooter() {
 
 // Phones only: the two calls to action stay one thumb away from the first screen,
 // and step aside when a closing section (id="your-experiment") shows the same two.
-export function MobileActionBar() {
+// `lead` picks which one gets the gold button.
+export function MobileActionBar({ lead = "protein11" }: { lead?: "protein11" | "fit-call" }) {
     const [visible, setVisible] = useState(false);
 
     useEffect(() => {
@@ -121,18 +122,24 @@ export function MobileActionBar() {
         return () => observer.disconnect();
     }, []);
 
+    const actions = [
+        { id: "fit-call", href: BOOK_FIT_CALL, label: "Free Fit Call" },
+        { id: "protein11", href: ORDER_PROTEIN11, label: "Order Protein 11" }
+    ].sort((a, b) => Number(a.id === lead) - Number(b.id === lead));
+
     return (
         <div
             className={`mobile-action-bar ${visible ? "is-visible" : ""}`}
             aria-hidden={!visible}>
-            <a
-                href={BOOK_FIT_CALL}
-                tabIndex={visible ? 0 : -1}
-                className="mobile-action-bar__ghost">Free Fit Call</a>
-            <a
-                href={ORDER_PROTEIN11}
-                tabIndex={visible ? 0 : -1}
-                className="mobile-action-bar__gold">Order Protein 11 <ArrowRight className="h-4 w-4" /></a>
+            {actions.map(({ id, href, label }) => (
+                <a
+                    key={id}
+                    href={href}
+                    tabIndex={visible ? 0 : -1}
+                    className={id === lead ? "mobile-action-bar__gold" : "mobile-action-bar__ghost"}>
+                    {label}{id === lead && <ArrowRight className="h-4 w-4" />}
+                </a>
+            ))}
         </div>
     );
 }
