@@ -1,21 +1,21 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const projectRoot = resolve(fileURLToPath(new URL("..", import.meta.url)));
-const templatePath = resolve(projectRoot, "dist/index.html");
+const templatePath = resolve(projectRoot, "dist/app.html");
 const serverEntryPath = resolve(projectRoot, "dist-ssr/entry-server.js");
 
-// Every route gets its own HTML file, so search engines and link previews see real content.
-// Pages other than "/" swap in their own title, description and canonical URL.
+// Every React page gets its own HTML file, so search engines and link previews see real content,
+// with its own title, description and canonical URL. The home page is static and needs none of this.
 const routes = [
-  { url: "/", file: "index.html" },
   {
     url: "/consults",
     file: "consults/index.html",
     title: "Precision Bio-Nutrition consults — The Food Lab, Bengaluru",
     description: "A free 20-minute Fit Call, then Baseline Mapping, an Interaction Blueprint and Adaptation Reviews. Precision Bio-Nutrition Starter ₹7,999 — personalised nutrition in Bengaluru that keeps the food you love.",
   },
+  { url: "/404", file: "404.html", title: "Page not found — The Food Lab", description: "This page doesn’t exist.", noindex: true },
 ];
 
 const template = await readFile(templatePath, "utf8");
@@ -39,8 +39,12 @@ for (const route of routes) {
       .replace(/(<link rel="canonical" href=")[^"]*"/, `$1${canonical}"`)
       .replace(/(<meta property="og:url" content=")[^"]*"/, `$1${canonical}"`);
   }
+  if (route.noindex) html = html.replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex" />');
   const outPath = resolve(projectRoot, "dist", route.file);
   await mkdir(dirname(outPath), { recursive: true });
   await writeFile(outPath, html);
   console.log(`Prerendered ${route.url} into ${outPath}`);
 }
+
+// The empty shell is only a template.
+await rm(templatePath);

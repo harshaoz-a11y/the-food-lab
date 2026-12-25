@@ -11,6 +11,7 @@ declare global {
  * Every Order / Consult button is a mailto: link, which GA4 does not count as an
  * outbound click. One listener reports them as `order_protein11_click` or
  * `book_consult_click` (the free Fit Call), with the section they were clicked in.
+ * On the home page a Fit Call button opens a short chat first: that is `fit_call_chat_open`.
  */
 export function trackCallsToAction() {
     document.addEventListener("click", (event) => {
@@ -18,13 +19,17 @@ export function trackCallsToAction() {
         if (!link || !window.gtag) return;
 
         const href = link.getAttribute("href") ?? "";
-        const name = href.includes("Order%20Protein%2011")
+        const name = event.defaultPrevented
+            ? "fit_call_chat_open"
+            : href.includes("Order%20Protein%2011")
             ? "order_protein11_click"
             : href.includes("Fit%20Call") || href.includes("consult")
               ? "book_consult_click"
               : "email_click";
         const where =
             link.closest(".mobile-action-bar") ? "mobile_action_bar"
+            : link.closest("dialog") ? "fit_call_chat"
+            : link.closest("footer") ? "footer"
             : link.closest("header") ? "header"
             : link.closest("main > section")?.id || "page";
 

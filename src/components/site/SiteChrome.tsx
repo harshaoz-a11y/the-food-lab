@@ -2,22 +2,22 @@ import { useEffect, useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
 import { BrandLogo } from "@/components/food-lab/BrandLogo";
 
-// Links work from any page: on the home page they scroll, elsewhere they go home first.
+// These lead to sections of the home page (index.html).
 const navigation = [{
     label: "Our approach",
-    href: "/#happiness-macro"
+    href: "/#macro"
 }, {
     label: "Why most diets fail",
-    href: "/#real-life"
+    href: "/#days"
 }, {
     label: "The science",
-    href: "/#demonstration"
+    href: "/#egg"
 }, {
     label: "Nutrition consults",
     href: "/consults"
 }, {
     label: "Protein 11",
-    href: "/#fit-peasant"
+    href: "/#p11"
 }];
 
 // Every call to action goes to one of these two places.
