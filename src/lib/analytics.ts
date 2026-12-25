@@ -11,7 +11,7 @@ declare global {
  * Every Order / Consult button is a mailto: link, which GA4 does not count as an
  * outbound click. One listener reports them as `order_protein11_click` or
  * `book_consult_click` (the free Fit Call), with the section they were clicked in.
- * On the home page a Fit Call button opens a short chat first: that is `fit_call_chat_open`.
+ * A Fit Call button opens a short chat first: that is `fit_call_chat_open`. A booked call is `fit_call_booked`, sent by the chat.
  */
 export function trackCallsToAction() {
     document.addEventListener("click", (event) => {
