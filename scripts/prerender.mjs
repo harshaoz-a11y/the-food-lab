@@ -7,14 +7,8 @@ const templatePath = resolve(projectRoot, "dist/app.html");
 const serverEntryPath = resolve(projectRoot, "dist-ssr/entry-server.js");
 
 // Every React page gets its own HTML file, so search engines and link previews see real content,
-// with its own title, description and canonical URL. The home page is static and needs none of this.
+// with its own title, description and canonical URL. The home and consults pages are static and need none of this.
 const routes = [
-  {
-    url: "/consults",
-    file: "consults/index.html",
-    title: "Precision Bio-Nutrition consults — The Food Lab, Bengaluru",
-    description: "A free 20-minute Fit Call, then Baseline Mapping, an Interaction Blueprint and Adaptation Reviews. Precision Bio-Nutrition Starter ₹7,999 — personalised nutrition in Bengaluru that keeps the food you love.",
-  },
   { url: "/404", file: "404.html", title: "Page not found — The Food Lab", description: "This page doesn’t exist.", noindex: true },
 ];
 

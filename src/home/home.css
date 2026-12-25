@@ -4610,3 +4610,36 @@ footer .b a:focus-visible {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+
+/* turning the page to and from consults (public/turn.js draws the fold) */
+#leaf-turn {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  pointer-events: none;
+  view-transition-name: leaf-turn;
+}
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-new(leaf-turn) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+/* keeps both pages up while it turns; the script lets go when it is done */
+::view-transition-group(leaf-turn) {
+  animation: held 3s linear;
+}
+@keyframes held {
+  to {
+    opacity: 1;
+  }
+}
+html[data-turn="over"]::view-transition-old(root),
+html[data-turn="back"]::view-transition-new(root) {
+  z-index: 1;
+  clip-path: var(--sheet);
+}

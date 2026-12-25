@@ -5,13 +5,14 @@ import svgr from "vite-plugin-svgr";
 import path from "path";
 import type { Plugin } from "vite";
 
-// index.html is the home page. Every other page is React and starts from app.html.
+// index.html and consults/index.html are static pages. Every other page is React and starts from app.html.
 const reactPages = (): Plugin => ({
   name: "react-pages",
   configureServer(server) {
-    server.middlewares.use((req, _res, next) => {
+    server.middlewares.use((req, res, next) => {
       const url = (req.url ?? "/").split("?")[0];
-      if (url !== "/" && !/[.@]/.test(url) && req.headers.accept?.includes("text/html")) req.url = "/app.html";
+      if (url === "/consults") return void res.writeHead(307, { Location: "/consults/" }).end();
+      if (url !== "/" && url !== "/consults/" && !/[.@]/.test(url) && req.headers.accept?.includes("text/html")) req.url = "/app.html";
       next();
     });
   },
@@ -23,7 +24,7 @@ export default defineConfig(() => ({
     port: 8080,
   },
   build: {
-    rollupOptions: { input: [path.resolve(__dirname, "index.html"), path.resolve(__dirname, "app.html")] },
+    rollupOptions: { input: ["index.html", "consults/index.html", "app.html"].map((page) => path.resolve(__dirname, page)) },
   },
   plugins: [reactPages(), dyadComponentTagger(), react(), svgr({ include: "**/*.svg?react" })],
   resolve: {

@@ -1,37 +1,14 @@
 // The home page. Everything here runs on plain DOM: the drawn man, the day that falls apart,
 // the kitchen box, the treadmill and the wrapper, and the sheet of paper that gives under a finger.
 import { trackCallsToAction } from "../lib/analytics";
+import { chat } from "../notebook/chat";
+import { inkHeadings, metals, reveal } from "../notebook/ink";
+import { cast, mini } from "../notebook/man";
+import { paper } from "../notebook/paper";
 
 {
   const $ = (i) => document.getElementById(i);
-  // Every heading is inked word by word; the pen is dipped every fifth word.
-  document.querySelectorAll("[data-ink]").forEach((h) => {
-    let n = 0;
-    const O = [1, 0.93, 0.86, 0.79, 0.72];
-    const run = (el, fix) =>
-      [...el.childNodes].forEach((c) => {
-        if (c.nodeType == 3) {
-          const f = document.createDocumentFragment();
-          c.data.split(/(\s+)/).forEach((t) => {
-            if (!t.trim()) {
-              f.append(t);
-              return;
-            }
-            const s = document.createElement("span");
-            s.className = "k";
-            s.style.cssText = `--n:${n};--o:${fix || O[n % 5]}`;
-            s.textContent = t;
-            f.append(s);
-            n++;
-          });
-          c.replaceWith(f);
-        } else if (c.className == "ct") {
-          c.classList.add("k");
-          c.style.cssText = `--n:${n};--o:1`;
-        } else if (c.dataset && c.tagName != "BR") run(c, c.dataset.o);
-      });
-    run(h);
-  });
+  inkHeadings();
   $("off").innerHTML = $("off")
     .textContent.split(" ")
     .map((t, i) => `<span style="--j:${i}">${t}</span>`)
@@ -279,10 +256,7 @@ import { trackCallsToAction } from "../lib/analytics";
     low: "M18 63C21 71 27 77 34 81",
     jalebi: "M20 42C23 32 30 25 38 22",
   };
-  document.body.insertAdjacentHTML(
-    "afterbegin",
-    '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="vol" x1="0" y1=".1" x2="1" y2=".55"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#4a7396" stop-opacity=".07"/><stop offset="1" stop-color="#4a7396" stop-opacity=".42"/></linearGradient><radialGradient id="old" cx=".36" cy=".27" r=".86" fx=".32" fy=".22"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".3" stop-color="#fff" stop-opacity=".12"/><stop offset=".48" stop-color="#5d7c98" stop-opacity=".07"/><stop offset=".74" stop-color="#3f6485" stop-opacity=".34"/><stop offset=".86" stop-color="#2f5273" stop-opacity=".5"/><stop offset=".95" stop-color="#8fb2cf" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></radialGradient><linearGradient id="win" x1=".1" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#fff" stop-opacity=".82"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient><radialGradient id="bead" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#eef4f9"/><stop offset=".55" stop-color="#93a6b6"/><stop offset=".72" stop-color="#53687a"/><stop offset=".86" stop-color="#b9c9d6"/><stop offset="1" stop-color="#f2f7fb"/></radialGradient><linearGradient id="bez" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".16" stop-color="#90a4b6"/><stop offset=".3" stop-color="#f7fbfe"/><stop offset=".47" stop-color="#5f7689"/><stop offset=".6" stop-color="#fff"/><stop offset=".76" stop-color="#a7b8c6"/><stop offset=".9" stop-color="#4f6577"/><stop offset="1" stop-color="#e8eff5"/></linearGradient><radialGradient id="dial" cx=".4" cy=".25" r=".9"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#fbfdff"/><stop offset="1" stop-color="#d9e6f1"/></radialGradient><linearGradient id="gold" x1=".1" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#fff6d2"/><stop offset=".28" stop-color="#eab63c"/><stop offset=".46" stop-color="#fff3c0"/><stop offset=".54" stop-color="#c98a14"/><stop offset=".8" stop-color="#e9b236"/><stop offset="1" stop-color="#9a660c"/></linearGradient><radialGradient id="dome" cx=".4" cy=".2" r=".95"><stop offset="0" stop-color="#fff"/><stop offset=".62" stop-color="#fff"/><stop offset=".86" stop-color="#dfebf5"/><stop offset=".95" stop-color="#c9dcec"/><stop offset="1" stop-color="#f7fbff"/></radialGradient><radialGradient id="cst"><stop offset="0" stop-color="#4a7396" stop-opacity=".5"/><stop offset=".55" stop-color="#4a7396" stop-opacity=".22"/><stop offset="1" stop-color="#4a7396" stop-opacity="0"/></radialGradient></defs></svg>',
-  );
+  metals();
   const SP = {
     dal: '<g transform="translate(50 52) rotate(-8)"><ellipse cx="1.6" cy="3.8" rx="11" ry="8" fill="#4a7396" opacity=".16"/><ellipse rx="10.5" ry="8.4" fill="#fff"/><ellipse class="pt" rx="10.5" ry="8.4" fill="#ee7b3c"/><ellipse rx="10.5" ry="8.4" fill="url(#vol)" opacity=".7"/><path class="hi" d="M-5.2 -2.5Q-3.1 -5 0.5 -5.2" style="stroke-width:1.6"/><g class="ln"><ellipse rx="10.5" ry="8.4" style="stroke-width:1.8"/></g></g><g transform="translate(29 44) rotate(20)"><ellipse cx="1.6" cy="3.3" rx="8.8" ry="6.9" fill="#4a7396" opacity=".16"/><ellipse rx="8.4" ry="7.2" fill="#fff"/><ellipse class="pt" rx="8.4" ry="7.2" fill="#f08d4a"/><ellipse rx="8.4" ry="7.2" fill="url(#vol)" opacity=".7"/><path class="hi" d="M-4.2 -2.2Q-2.5 -4.3 0.4 -4.5" style="stroke-width:1.6"/><g class="ln"><ellipse rx="8.4" ry="7.2" style="stroke-width:1.8"/></g></g><g transform="translate(69 41) rotate(-22)"><ellipse cx="1.6" cy="3" rx="9" ry="6.4" fill="#4a7396" opacity=".16"/><ellipse rx="8.6" ry="6.7" fill="#fff"/><ellipse class="pt" rx="8.6" ry="6.7" fill="#e56a30"/><ellipse rx="8.6" ry="6.7" fill="url(#vol)" opacity=".7"/><path class="hi" d="M-4.3 -2Q-2.6 -4 0.4 -4.2" style="stroke-width:1.6"/><g class="ln"><ellipse rx="8.6" ry="6.7" style="stroke-width:1.8"/></g></g><g transform="translate(37 67) rotate(8)"><ellipse cx="1.6" cy="3.2" rx="9.2" ry="6.9" fill="#4a7396" opacity=".16"/><ellipse rx="8.8" ry="7.2" fill="#fff"/><ellipse class="pt" rx="8.8" ry="7.2" fill="#ee7b3c"/><ellipse rx="8.8" ry="7.2" fill="url(#vol)" opacity=".7"/><path class="hi" d="M-4.4 -2.2Q-2.6 -4.3 0.4 -4.5" style="stroke-width:1.6"/><g class="ln"><ellipse rx="8.8" ry="7.2" style="stroke-width:1.8"/></g></g><g transform="translate(63 69) rotate(-12)"><ellipse cx="1.6" cy="3.4" rx="9.5" ry="7.2" fill="#4a7396" opacity=".16"/><ellipse rx="9" ry="7.6" fill="#fff"/><ellipse class="pt" rx="9" ry="7.6" fill="#f08d4a"/><ellipse rx="9" ry="7.6" fill="url(#vol)" opacity=".7"/><path class="hi" d="M-4.5 -2.3Q-2.7 -4.5 0.5 -4.7" style="stroke-width:1.6"/><g class="ln"><ellipse rx="9" ry="7.6" style="stroke-width:1.8"/></g></g><g transform="translate(83 58) rotate(30)"><ellipse cx="1.6" cy="2.9" rx="8.4" ry="6.1" fill="#4a7396" opacity=".16"/><ellipse rx="8" ry="6.4" fill="#fff"/><ellipse class="pt" rx="8" ry="6.4" fill="#e56a30"/><ellipse rx="8" ry="6.4" fill="url(#vol)" opacity=".7"/><path class="hi" d="M-4 -1.9Q-2.4 -3.8 0.4 -4" style="stroke-width:1.6"/><g class="ln"><ellipse rx="8" ry="6.4" style="stroke-width:1.8"/></g></g><g transform="translate(16 60) rotate(-26)"><ellipse cx="1.6" cy="2.9" rx="8.2" ry="6.2" fill="#4a7396" opacity=".16"/><ellipse rx="7.8" ry="6.6" fill="#fff"/><ellipse class="pt" rx="7.8" ry="6.6" fill="#ee7b3c"/><ellipse rx="7.8" ry="6.6" fill="url(#vol)" opacity=".7"/><path class="hi" d="M-3.9 -2Q-2.3 -3.9 0.4 -4.1" style="stroke-width:1.6"/><g class="ln"><ellipse rx="7.8" ry="6.6" style="stroke-width:1.8"/></g></g><g transform="translate(47 31) rotate(14)"><ellipse cx="1.6" cy="2.8" rx="8.2" ry="5.9" fill="#4a7396" opacity=".16"/><ellipse rx="7.8" ry="6.2" fill="#fff"/><ellipse class="pt" rx="7.8" ry="6.2" fill="#f08d4a"/><ellipse rx="7.8" ry="6.2" fill="url(#vol)" opacity=".7"/><path class="hi" d="M-3.9 -1.9Q-2.3 -3.7 0.4 -3.9" style="stroke-width:1.6"/><g class="ln"><ellipse rx="7.8" ry="6.2" style="stroke-width:1.8"/></g></g><g transform="translate(50 84) rotate(4)"><ellipse cx="1.6" cy="3" rx="8.6" ry="6.4" fill="#4a7396" opacity=".16"/><ellipse rx="8.2" ry="6.7" fill="#fff"/><ellipse class="pt" rx="8.2" ry="6.7" fill="#e56a30"/><ellipse rx="8.2" ry="6.7" fill="url(#vol)" opacity=".7"/><path class="hi" d="M-4.1 -2Q-2.5 -4 0.4 -4.2" style="stroke-width:1.6"/><g class="ln"><ellipse rx="8.2" ry="6.7" style="stroke-width:1.8"/></g></g><g transform="translate(24 81) rotate(-14)"><ellipse cx="1.6" cy="2.7" rx="8" ry="5.6" fill="#4a7396" opacity=".16"/><ellipse rx="7.6" ry="5.9" fill="#fff"/><ellipse class="pt" rx="7.6" ry="5.9" fill="#ee7b3c"/><ellipse rx="7.6" ry="5.9" fill="url(#vol)" opacity=".7"/><path class="hi" d="M-3.8 -1.8Q-2.3 -3.6 0.4 -3.7" style="stroke-width:1.6"/><g class="ln"><ellipse rx="7.6" ry="5.9" style="stroke-width:1.8"/></g></g><g transform="translate(77 81) rotate(18)"><ellipse cx="1.6" cy="3" rx="8.2" ry="6.4" fill="#4a7396" opacity=".16"/><ellipse rx="7.8" ry="6.7" fill="#fff"/><ellipse class="pt" rx="7.8" ry="6.7" fill="#f08d4a"/><ellipse rx="7.8" ry="6.7" fill="url(#vol)" opacity=".7"/><path class="hi" d="M-3.9 -2Q-2.3 -4 0.4 -4.2" style="stroke-width:1.6"/><g class="ln"><ellipse rx="7.8" ry="6.7" style="stroke-width:1.8"/></g></g><g transform="translate(90 38) rotate(-8)"><ellipse cx="1.6" cy="2.4" rx="6.9" ry="5" fill="#4a7396" opacity=".16"/><ellipse rx="6.6" ry="5.3" fill="#fff"/><ellipse class="pt" rx="6.6" ry="5.3" fill="#e56a30"/><ellipse rx="6.6" ry="5.3" fill="url(#vol)" opacity=".7"/><path class="hi" d="M-3.3 -1.6Q-2 -3.2 0.3 -3.3" style="stroke-width:1.6"/><g class="ln"><ellipse rx="6.6" ry="5.3" style="stroke-width:1.8"/></g></g><g transform="translate(9 42) rotate(12)"><ellipse cx="1.6" cy="2.4" rx="6.7" ry="5" fill="#4a7396" opacity=".16"/><ellipse rx="6.4" ry="5.2" fill="#fff"/><ellipse class="pt" rx="6.4" ry="5.2" fill="#ee7b3c"/><ellipse rx="6.4" ry="5.2" fill="url(#vol)" opacity=".7"/><path class="hi" d="M-3.2 -1.6Q-1.9 -3.1 0.3 -3.3" style="stroke-width:1.6"/><g class="ln"><ellipse rx="6.4" ry="5.2" style="stroke-width:1.8"/></g></g>',
     rice: '<g transform="translate(50 34) rotate(-34)"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" transform="translate(1.4 2.2)" fill="#4a7396" opacity=".18"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="#fff"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="url(#vol)" opacity=".5"/><g class="ln"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" style="stroke-width:1.8"/></g></g><g transform="translate(28 44) rotate(26)"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" transform="translate(1.4 2.2)" fill="#4a7396" opacity=".18"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="#fff"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="url(#vol)" opacity=".5"/><g class="ln"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" style="stroke-width:1.8"/></g></g><g transform="translate(72 42) rotate(12)"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" transform="translate(1.4 2.2)" fill="#4a7396" opacity=".18"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="#fff"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="url(#vol)" opacity=".5"/><g class="ln"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" style="stroke-width:1.8"/></g></g><g transform="translate(50 54) rotate(-10)"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" transform="translate(1.4 2.2)" fill="#4a7396" opacity=".18"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="#fff"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="url(#vol)" opacity=".5"/><g class="ln"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" style="stroke-width:1.8"/></g></g><g transform="translate(18 62) rotate(-38)"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" transform="translate(1.4 2.2)" fill="#4a7396" opacity=".18"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="#fff"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="url(#vol)" opacity=".5"/><g class="ln"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" style="stroke-width:1.8"/></g></g><g transform="translate(35 66) rotate(16)"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" transform="translate(1.4 2.2)" fill="#4a7396" opacity=".18"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="#fff"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="url(#vol)" opacity=".5"/><g class="ln"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" style="stroke-width:1.8"/></g></g><g transform="translate(66 63) rotate(-28)"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" transform="translate(1.4 2.2)" fill="#4a7396" opacity=".18"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="#fff"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="url(#vol)" opacity=".5"/><g class="ln"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" style="stroke-width:1.8"/></g></g><g transform="translate(86 62) rotate(34)"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" transform="translate(1.4 2.2)" fill="#4a7396" opacity=".18"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="#fff"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="url(#vol)" opacity=".5"/><g class="ln"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" style="stroke-width:1.8"/></g></g><g transform="translate(52 76) rotate(22)"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" transform="translate(1.4 2.2)" fill="#4a7396" opacity=".18"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="#fff"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="url(#vol)" opacity=".5"/><g class="ln"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" style="stroke-width:1.8"/></g></g><g transform="translate(28 84) rotate(-12)"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" transform="translate(1.4 2.2)" fill="#4a7396" opacity=".18"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="#fff"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="url(#vol)" opacity=".5"/><g class="ln"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" style="stroke-width:1.8"/></g></g><g transform="translate(74 82) rotate(-6)"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" transform="translate(1.4 2.2)" fill="#4a7396" opacity=".18"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="#fff"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="url(#vol)" opacity=".5"/><g class="ln"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" style="stroke-width:1.8"/></g></g><g transform="translate(50 93) rotate(-20)"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" transform="translate(1.4 2.2)" fill="#4a7396" opacity=".18"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="#fff"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="url(#vol)" opacity=".5"/><g class="ln"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" style="stroke-width:1.8"/></g></g>',
@@ -1141,32 +1115,6 @@ import { trackCallsToAction } from "../lib/analytics";
     lay();
   };
 
-  // The little man from the opening. One drawing with joints; each mood is a pose, a brow, an eye and a mouth.
-  const LIMB = (x, hand) =>
-    `<g class="up"><path class="a1" d="M${x} 103V124"/><g class="lo"><path class="a1" d="M${x} 124V143"/><path class="a2" d="M${x} 124V141"/>${hand}</g><path class="a2" d="M${x} 103V123"/><path class="ink" d="M${x - 6} 125.500L${x + 6} 124" stroke-width="4.200"/></g>`;
-  const mini = (mood = "stand", f = 0) => {
-    const n = (a, b) => (a + (b - a) * f).toFixed(1);
-    return `<svg class="mini ${mood}" style="--sl:${n(6, -4)}deg;--arm:${n(14, 17)}px;--arm2:${n(8.5, 11.5)}px" viewBox="0 0 150 200" aria-hidden="true"><ellipse cx="74" cy="194" rx="36" ry="4.5" fill="#4a7396" opacity=".16"/><g class="all">
-<g class="lb"><g class="th"><path class="lg" d="M81 138V158"/><g class="sh"><path class="lg" d="M81 158V182"/><path class="sol" d="M74 183C80 178 88 180 97 187C99 191 97 193 94 193H75Z"/></g></g></g>
-<g class="bd"><g class="ab">${LIMB(88, '<circle class="sk" cx="88" cy="147" r="6.5"/><g data-on class="fx-b"><path d="M78 146h22v15h-22z" transform="rotate(100 89 152)" fill="#8a5a34" stroke="#2a1d14" stroke-width="2.4" stroke-linejoin="round"/></g><g data-on class="fx-st"><path transform="rotate(150 88 152)" d="M88 137L92.600 147.500L104 148.500L95.500 156L98 167L88 161L78 167L80.500 156L72 148.500L83.400 147.500Z"/></g>')}</g></g>
-<g class="lf"><g class="th"><path class="lg" d="M63 138V158"/><g class="sh"><path class="lg" d="M63 158V182"/><path class="sol" d="M56 183C62 178 70 180 79 187C81 191 79 193 76 193H57Z"/></g></g></g>
-<g class="bd"><path class="sk" d="M${n(57, 48)} 91C${n(46, 40)} ${n(100, 97)} ${n(39, 50)} 120 ${n(43, 54)} 141C58 ${n(152, 146)} ${n(97, 82)} ${n(154, 146)} ${n(111, 88)} 140C${n(125, 92)} ${n(125, 122)} ${n(108, 106)} 100 ${n(89, 98)} 91Z"/><path class="ink" d="M${n(46, 54)} 134C60 ${n(144, 139)} ${n(92, 80)} ${n(145, 139)} ${n(113, 88)} ${n(132, 134)}${f < 0.45 ? `M${n(107, 100)} 121l6-2.500` : ``}" stroke-width="2"/><g transform="translate(${n(5, -5)} ${n(0, -1)})"><g class="bis"><path d="M86 104L95 102.500L96.500 114L87 115Z" fill="#cf9648" stroke="#2a1d14" stroke-width="1.800" stroke-linejoin="round"/></g><path class="sk" d="M84.500 110L97.500 108.500L98.500 120L86 121.500Z" stroke-width="2"/></g><g class="ti"${f < 1 ? `` : ` display="none"`}><path class="tie" d="M71 93L79 93L78 101C84 110 86 120 85 129L78 135L72 128C74 118 74 110 73 101Z"/></g><path class="sk" d="M60 90L72 101L75 93L80 101L88 90Z" stroke-width="2.4"/>
-<g class="hd"><path class="sk" d="M46 58C42 34 52 16 74 15C94 14 103 27 103 44C104 56 ${n(106, 103)} 66 ${n(105, 101)} 76C${n(102, 97)} ${n(91, 87)} 90 ${n(96, 92)} 74 ${n(96, 92)}C${n(54, 58)} ${n(95, 91)} 48 78 46 58Z"/>
-<path class="sol" d="M46 60C38 52 38 38 47 31C46 36 49 37 53 35C50 41 53 43 57 42C54 47 56 50 58 51C54 53 53 57 54 62C52 60 48 60 46 60Z"/><path class="ink hr" d="M56 20C53 12 58 6 67 6M66 16C65 8 73 3 81 6M75 15C76 9 82 7 87 10" stroke-width="2.2"/><path class="ink" d="M42 34l-6-5M40 42l-7-1M41 51l-6 3" stroke-width="2.2"/>
-<path class="sk" d="M58 56C52 50 46 56 49 64C51 71 59 72 60 66" stroke-width="2.6"/><path class="ink" d="M60 53L75 49" stroke-width="2.4"/>
-<ellipse class="sk" cx="85" cy="48" rx="10.500" ry="11" stroke-width="2.6"/><path class="sk" d="M99 40C104 38 108 43 107 49C106 54 102 56 99 54" stroke-width="2.6"/>
-<g class="hb"${f < 1 ? ` display="none"` : ``}><path d="M50 30C64 22 88 21 101 27" fill="none" stroke="#2a1d14" stroke-width="11"/><path d="M51 30C64 22 88 21 100 27" fill="none" stroke="#c02c18" stroke-width="7"/><path d="M50 28L33 24L38 32L30 40L50 33Z" fill="#c02c18" stroke="#2a1d14" stroke-width="2" stroke-linejoin="round"/></g><g class="eyes"><g data-on class="e1"><circle class="sol" cx="88" cy="48" r="2.600"/><circle class="sol" cx="102.500" cy="47" r="2"/></g><g data-on class="e2"><circle class="sol" cx="87" cy="52" r="2.600"/><circle class="sol" cx="102" cy="51" r="2"/><path class="ink" d="M76 46C80 43 90 43 94 47" stroke-width="2.200"/></g><g data-on class="e3"><circle class="sol" cx="88" cy="49" r="3.800"/><circle class="sol" cx="102.500" cy="48" r="3"/></g><g data-on class="e4"><path class="ink" d="M80 51C82 45 89 45 91 51M100 50C101 46 104 46 105 50" stroke-width="2.800"/></g><g data-on class="e5"><circle class="sol" cx="81" cy="49" r="2.800"/><circle class="sol" cx="101" cy="48" r="2.200"/><path class="ink" d="M75 45H95M99 43.500H107" stroke-width="2.600"/></g></g>
-<path class="sk" d="M95 51C101 45 125 49 126 60C126 70 110 71 101 66"/>
-<path class="ink br" d="M76 35C81 30 89 30 94 34M99 34C102 31 106 31 109 34" stroke-width="4"/>
-<path data-on class="m2 ink" d="M94 88C97 85 101 85 104 87" stroke-width="2.800"/><path data-on class="m3 sol" d="M94 84a5 6 0 1 0 10 0a5 6 0 1 0-10 0Z"/><path data-on class="m4" d="M88 79C91 96 109 94 111 77Z" fill="#8d2417" stroke="#2a1d14" stroke-width="2.600" stroke-linejoin="round"/><g data-on class="m5"><path class="ink" d="M92 88C95 85 97 90 100 87S105 90 108 86" stroke-width="2.800"/></g>
-<g class="ms"><path class="sol" d="M84 71C89 63 99 63 104 68C110 65 118 68 119 75C120 82 118 88 114 86C112 83 108 81.500 104 81.500C98 82 94 89 88 90C81 91 80 80 84 71Z"/><path d="M90 73L86 83M97 70.500L94 79M104 71V77M112 71.500L114.500 80" fill="none" stroke="#fdfeff" stroke-width="1.300" stroke-linecap="round" opacity=".75"/></g></g>
-<g class="af">${LIMB(57, '<circle class="sk" cx="57" cy="147" r="6.500"/><path class="ink" d="M52 138h10" stroke-width="5"/><circle cx="57" cy="138" r="2" fill="#fdfeff"/>')}</g></g></g>
-<g data-on class="fx-s" fill="#7fb3c9" stroke="#2a1d14" stroke-width="1.800"><path d="M34 28C28 36 30 41 34 41S40 36 34 28Z"/><path d="M24 46C19 53 20 57 24 57S29 53 24 46Z"/><path d="M120 22C115 29 116 33 120 33S125 29 120 22Z"/></g>
-<text data-on class="fx-q" x="116" y="24" font-family="IM Fell Double Pica,serif" font-size="40" fill="#c02c18">?</text>
-<g data-on class="fx-n"><path class="ink" d="M22 40V18L36 14V34" stroke-width="2.800"/><ellipse class="sol" cx="18" cy="41" rx="5" ry="4"/><ellipse class="sol" cx="32" cy="36" rx="5" ry="4"/><path class="ink" d="M130 30V10" stroke-width="2.800" style="stroke:#c02c18"/><ellipse cx="126" cy="31" rx="5" ry="4" fill="#c02c18"/></g>
-<g data-on class="fx-c" fill="#8a5a34"><circle cx="112" cy="90" r="2.400"/><circle cx="119" cy="98" r="1.800"/><circle cx="106" cy="101" r="1.600"/></g></svg>`;
-  };
-  // There is only one of him. He starts on the landing page, runs out when you scroll on, and runs in wherever you go next.
   const boxed = document.createElement("div");
   boxed.className = "boxed";
   $("bar").before(boxed);
@@ -1191,178 +1139,8 @@ import { trackCallsToAction } from "../lib/analytics";
     "hero:guilty": "And my tea?",
   };
   const FIT = { hero: 0, macro: 0.08, days: 0.15, egg: 0.22, con: 0.3, p11: 0.3, end: 1 };
-  const lads = {};
-  let whom = null,
-    ready = false;
-  const speak = (L, t) => {
-    if (t === undefined || t === L.t) return;
-    L.t = t;
-    L.q.classList.remove("on");
-    clearTimeout(L.w);
-    if (t)
-      L.w = setTimeout(
-        () => {
-          L.q.textContent = t;
-          void L.q.offsetWidth;
-          L.q.classList.add("on");
-          if (!still) {
-            L.s.classList.add("talk");
-            setTimeout(() => L.s.classList.remove("talk"), 1150);
-          }
-        },
-        still ? 0 : 350,
-      );
-  };
-  const mood = (k, m, t) => {
-    const L = lads[k];
-    if (!L) return;
-    L.m = m;
-    L.say = t === undefined ? SAYS[k + ":" + m] : t;
-    if (L.in) {
-      L.s.setAttribute("class", "mini " + m);
-      speak(L, L.say);
-    }
-  };
-  document.querySelectorAll(".lad").forEach((e) => {
-    const k = e.dataset.k;
-    e.innerHTML = `<div class="bod">${mini("stand", FIT[k])}</div><p class="mut"></p>`;
-    lads[k] = {
-      k,
-      e,
-      b: e.firstChild,
-      q: e.lastChild,
-      s: e.querySelector("svg"),
-      m: e.dataset.m,
-      say: SAYS[k + ":" + e.dataset.m],
-      in: false,
-      id: 0,
-    };
-    new IntersectionObserver((a) => e.classList.toggle("off", !a[a.length - 1].isIntersecting)).observe(e);
-  });
-  const land = (L) => {
-    L.in = true;
-    mood(L.k, L.m, L.say);
-    const f = FIT[L.k];
-    if (!still)
-      L.b.animate(
-        f > 0.6
-          ? [
-              { transform: "none" },
-              { transform: "translateY(3px) scale(1.05,.93)", offset: 0.2 },
-              { transform: "translateY(-20px)", offset: 0.55 },
-              { transform: "translateY(2px) scale(1.05,.95)", offset: 0.88 },
-              { transform: "none" },
-            ]
-          : [{ transform: "none" }, { transform: "translateY(4px) scale(1.06,.93)" }, { transform: "none" }],
-        { duration: f > 0.6 ? 520 : 260 },
-      );
-    if (!still && f && f < 0.6) {
-      L.s.classList.add("puff");
-      setTimeout(() => L.s.classList.remove("puff"), f < 0.2 ? 2600 : 1100);
-    }
-    if (L.then) {
-      L.then();
-      L.then = null;
-    }
-  };
-  const dash = (L, right, out) => {
-    const r = L.e.getBoundingClientRect(),
-      far = (right ? innerWidth - r.left + 16 : -(r.right + 16)) / (r.width / L.e.offsetWidth || 1),
-      A = { transform: `translateX(${far}px)` },
-      B = { transform: "none" };
-    L.s.setAttribute("class", "mini run");
-    return L.b.animate(out ? [B, A] : [A, B], {
-      duration: Math.min(2500, Math.max(700, Math.abs(far) * (out ? 2.2 : 3.1))) * (1.25 - 0.5 * FIT[L.k]),
-      easing: out ? "cubic-bezier(.5,.2,.8,.8)" : "cubic-bezier(.35,.35,.7,1)",
-      fill: out ? "forwards" : "none",
-    });
-  };
-  const come = (L, pop) => {
-    const id = ++L.id,
-      r = L.e.getBoundingClientRect(),
-      right = !pop && L.k != "hero" && L.m != "mill" && r.left + r.width / 2 > innerWidth / 2;
-    L.b.getAnimations().forEach((a) => a.cancel());
-    L.e.classList.toggle("flip", right);
-    L.e.classList.add("here");
-    if (still) return land(L);
-    const a = pop
-      ? L.b.animate(
-          [
-            { transform: "scale(.3)", opacity: 0 },
-            { transform: "scale(1.12,.94)", opacity: 1, offset: 0.7 },
-            { transform: "none" },
-          ],
-          { duration: 520, easing: "ease-out" },
-        )
-      : dash(L, right);
-    a.onfinish = () => id == L.id && land(L);
-  };
-  const leave = (L) => {
-    const id = ++L.id,
-      r = L.e.getBoundingClientRect(),
-      seenNow = r.bottom > 0 && r.top < innerHeight && L.e.classList.contains("here");
-    L.in = false;
-    speak(L, "");
-    L.t = "";
-    const gone = () => {
-      if (id == L.id) {
-        L.e.classList.remove("here", "flip");
-        L.b.getAnimations().forEach((a) => a.cancel());
-      }
-    };
-    if (!seenNow || still) return (gone(), 0);
-    L.e.classList.remove("flip");
-    dash(L, true, true).onfinish = gone;
-    return 650;
-  };
-  let pend;
-  const go = (k) => {
-    if (k == whom) return;
-    const old = lads[whom],
-      L = lads[k];
-    whom = k;
-    clearTimeout(pend);
-    const w = old ? leave(old) : 0;
-    pend = setTimeout(
-      () => come(L, k == "hero" && !w && L.first !== false && ((L.first = false), true)),
-      Math.max(w, L.e.dataset.wait && !L.met ? +L.e.dataset.wait : 250),
-    );
-    L.met = true;
-  };
-  const where = () => {
-    if (still) return;
-    let best = null,
-      bd = 1e9,
-      cd = 1e9;
-    for (const k in lads) {
-      if (k == "hero" && !ready) continue;
-      const r = lads[k].e.getBoundingClientRect(),
-        c = (r.top + r.height / 2) / innerHeight;
-      if (c < 0.05 || c > (k == "end" || k == "hero" ? 1.02 : 0.9)) continue;
-      const d = Math.abs(c - 0.45);
-      if (k == whom) cd = d;
-      if (d < bd) {
-        bd = d;
-        best = k;
-      }
-    }
-    if (best && best != whom && bd < cd - 0.14) go(best);
-  };
-  let wq = false;
-  addEventListener(
-    "scroll",
-    () => {
-      if (!wq) {
-        wq = true;
-        requestAnimationFrame(() => {
-          wq = false;
-          where();
-        });
-      }
-    },
-    { passive: true },
-  );
-  setInterval(where, 700);
+  const crew = cast(SAYS, FIT, still),
+    { lads, mood, come, leave, where } = crew;
   // The visitor's own clock. It never leaves this page.
   const NOW = [
     ["The plan said oats at eight.", "The day said, where are the car keys?"],
@@ -1391,7 +1169,6 @@ import { trackCallsToAction } from "../lib/analytics";
     if (!still) R("sh", d.getSeconds() * 6);
     const t = `${d.toLocaleDateString("en-GB", { weekday: "long" })}, ${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, "0")} ${d.getHours() < 12 ? "am" : "pm"}.`;
     if ($("nowt").textContent != t) steps($("nowt"), [t]);
-    $("telt").textContent = t.split(", ")[1].slice(0, -1);
     if (s != slot) {
       slot = s;
       steps($("nows"), NOW[s]);
@@ -1550,20 +1327,20 @@ import { trackCallsToAction } from "../lib/analytics";
       }, 380);
     }
     if (!i) {
-      ready = false;
+      crew.ready = false;
       const L = lads.hero;
-      if (L.in || whom == "hero") {
+      if (L.in || crew.whom == "hero") {
         leave(L);
         L.e.classList.remove("here");
         L.b.getAnimations().forEach((a) => a.cancel());
         L.first = undefined;
-        whom = null;
+        crew.whom = null;
       }
       mood("hero", "think", "");
     } else if (i == 1) {
       mood("hero", "think", "Just lentils.");
       morph();
-      ready = true;
+      crew.ready = true;
       setTimeout(where, 620);
     } else if (i > 1)
       setTimeout(
@@ -2071,22 +1848,12 @@ import { trackCallsToAction } from "../lib/analytics";
   );
   li.forEach((l) => lamp.observe(l));
   if (still) {
-    ready = true;
+    crew.ready = true;
     lads.hero.m = "relief";
     lads.hero.say = SAYS["hero:relief"];
     Object.values(lads).forEach((L) => come(L));
   } else where();
-  const io = new IntersectionObserver(
-    (a) =>
-      a.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add("in");
-          io.unobserve(e.target);
-        }
-      }),
-    { threshold: 0.18 },
-  );
-  document.querySelectorAll(".v").forEach((e) => io.observe(e));
+  reveal();
   // 4. Protein 11: scrolling unwraps the bar, then walks through all 16 ingredients in 11 parts.
   const PT = [
     ["whey isolate", "the fast protein", 48, 62],
@@ -2293,7 +2060,7 @@ import { trackCallsToAction } from "../lib/analytics";
         said = w;
         le.classList.add("mill");
         le.classList.remove("flip");
-        if (L11.m != "mill" && whom == "p11") {
+        if (L11.m != "mill" && crew.whom == "p11") {
           ++L11.id;
           L11.b.getAnimations().forEach((a) => a.cancel());
           le.classList.add("here");
@@ -2307,7 +2074,7 @@ import { trackCallsToAction } from "../lib/analytics";
       said = "";
       L11.m = "peek";
       L11.say = SAYS["p11:peek"];
-      if (!still && whom == "p11") {
+      if (!still && crew.whom == "p11") {
         L11.in = false;
         L11.t = "";
         L11.q.classList.remove("on");
@@ -2387,528 +2154,12 @@ import { trackCallsToAction } from "../lib/analytics";
       { threshold: 1 },
     ).observe(b);
   });
-  // The phone: two questions, then the visitor's own email app. Nothing is sent from this page.
-  const tel = $("tel"),
-    box = $("msgs"),
-    inp = $("say1"),
-    ASK = [
-      ["Hi. No forms here, just two questions.", "What’s the part that never quite works?"],
-      ["Ah. That one.", "And what have you already tried?"],
-      ["No judgement. That’s enough to start."],
-    ],
-    CH = [
-      ["4 pm", "Weekends", "Dinner at ten", "I get bored"],
-      ["Everything", "Keto, twice", "An app", "Nothing yet"],
-    ];
-  let q = 0,
-    ans = [],
-    busy = [];
-  const put = (t, c = "") => {
-    const p = document.createElement("p");
-    p.className = "m " + c;
-    p.textContent = t;
-    box.append(p);
-    box.scrollTop = box.scrollHeight;
-    return p;
-  };
-  const wait = (f, t) => busy.push(setTimeout(f, still ? 0 : t));
-  const talk = () => {
-    const L = ASK[q],
-      n = q;
-    $("chips").innerHTML = "";
-    let t = 250;
-    L.forEach((s, i) => {
-      wait(() => {
-        const d = put("", "dots");
-        d.innerHTML = "<i></i><i></i><i></i>";
-        wait(() => {
-          d.remove();
-          put(s);
-          if (i == L.length - 1) n < 2 ? opts(n) : done();
-        }, 700);
-      }, t);
-      t += 1150;
-    });
-  };
-  const opts = (n) => {
-    $("chips").innerHTML = CH[n].map((c) => `<button type="button">${c}</button>`).join("");
-    box.scrollTop = box.scrollHeight;
-  };
-  const done = () => {
-    tel.classList.add("over");
-    const a = document.createElement("a");
-    a.className = "do";
-    a.textContent = "Send it from your email";
-    a.href =
-      "mailto:harsha@thefoodlab.in?subject=" +
-      encodeURIComponent("Book my free 20-min Fit Call") +
-      "&body=" +
-      encodeURIComponent(
-        `Hi Food Lab, I'd like to book a free 20-minute Fit Call.\n\nThe part that never quite works: ${ans[0]}\nWhat I've tried before: ${ans[1]}`,
-      );
-    const f = document.createElement("p");
-    f.className = "fine";
-    f.textContent = "Your email opens with this written in. Nothing goes until you send it. Free, 20 minutes.";
-    box.append(a, f);
-    box.scrollTop = box.scrollHeight;
-    a.focus({ preventScroll: true });
-  };
-  const reply = (t) => {
-    t = t.trim();
-    if (!t || q > 1 || ans.length > q) return;
-    ans.push(t);
-    put(t, "you");
-    inp.value = "";
-    q++;
-    talk();
-  };
-  $("wr1").onsubmit = (e) => {
-    e.preventDefault();
-    reply(inp.value);
-  };
-  $("chips").onclick = (e) => {
-    const b = e.target.closest("button");
-    b && reply(b.textContent);
-  };
-  const fit = () => tel.style.setProperty("--vh", (window.visualViewport ? visualViewport.height : innerHeight) + "px");
-  window.visualViewport &&
-    visualViewport.addEventListener("resize", () => {
-      fit();
-      box.scrollTop = box.scrollHeight;
-    });
-  const ring = () => {
-    busy.forEach(clearTimeout);
-    busy = [];
-    q = 0;
-    ans = [];
-    box.innerHTML = "";
-    inp.value = "";
-    tel.classList.remove("over");
-    fit();
-    tel.showModal();
-    if (matchMedia("(hover:hover)").matches) inp.focus();
-    else $("telx").focus();
-    talk();
-  };
-  document.addEventListener("click", (e) => {
-    const a = e.target.closest("a");
-    if (a && /Fit Call/.test(a.textContent) && !tel.contains(a) && !e.metaKey && !e.ctrlKey) {
-      e.preventDefault();
-      ring();
-    }
-  });
-  $("telx").onclick = () => tel.close();
-  tel.addEventListener("click", (e) => {
-    if (e.target == tel) tel.close();
-  });
+  chat(still);
 }
-/* one sheet of old lab-book paper. The spot under the finger goes with the finger; the rest is dragged along a moment later, held at the punch holes and loosest at the free edge. And a finger has weight: like a ball set down on a stretched sheet, it draws everything in towards it, strongly close by and a little far away. Dots, words and drawings are all printed on it, so they all move by the same rule */
-(() => {
-  const G = [...document.querySelectorAll(".go,.do,.bar,.lid")],
-    shine = () => {
-      for (const e of G) {
-        const b = e.getBoundingClientRect();
-        if (b.bottom > 0 && b.top < innerHeight)
-          e.style.setProperty("--gl", ((b.top + b.height / 2) / innerHeight).toFixed(3));
-      }
-    };
-  const plain = () => {
-    shine();
-    addEventListener("scroll", () => requestAnimationFrame(shine), { passive: true });
-  };
-  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return plain();
-  const bx = document.createElement("div"),
-    cv = document.createElement("canvas");
-  bx.id = "cloth";
-  bx.setAttribute("aria-hidden", "true");
-  bx.append(cv);
-  const gl = cv.getContext("webgl", {
-    alpha: true,
-    premultipliedAlpha: true,
-    antialias: false,
-    powerPreference: "low-power",
-  });
-  if (!gl) return plain();
-  const M = 6,
-    GAP = 36,
-    FAR = 130;
-  const V = `precision highp float;attribute vec2 a;uniform vec2 r;uniform float o,k,R,L,C,D,B[${M}];uniform vec3 p;varying float v,z;
-float h(vec2 q){q=mod(q,97.);vec3 b=fract(q.xyx*.1031);b+=dot(b,b.yzx+33.33);return fract((b.x+b.y)*b.z);}
-float lag(float q){float i=min(q/${FAR}.,${M - 1}.),s=0.;for(int n=0;n<${M};n++)s+=B[n]*max(0.,1.-abs(i-float(n)));return s;}
-void main(){vec2 i=a+vec2(0.,floor(o/26.));vec2 P=(i+.5)*26.+(vec2(h(i),h(i+31.))-.5)*1.3,l=P-p.xy;float n2=dot(l,l)/(R*R),q=length(l*vec2(.5,1.)),w=lag(q)*(1.-exp(-q/L))*(.7+.3*P.x/r.x);
-vec2 d=(vec2(0.,w)-l/C*pow(1.+dot(l,l)/(C*C),-.85)*D*p.z)*(1.-.8*exp(-P.x*P.x/1100.));float dip=p.z*exp(-n2*.42);
-P+=d;gl_Position=vec4(P.x/r.x*2.-1.,1.-(P.y-o)/r.y*2.,0.,1.);
-float j=h(i+7.);z=(2.1+1.5*h(i+53.))*k;gl_PointSize=z+2.;v=(.1+.17*j)*(1.+.5*clamp(dip,0.,1.));}`,
-    F = `precision mediump float;varying float v,z;void main(){float d=length(gl_PointCoord-.5)*(z+2.);float a=v*(1.-smoothstep(z*.5-.6,z*.5+.6,d));gl_FragColor=vec4(vec3(.44,.445,.455)*a,a);}`;
-  const sh = (t, x) => {
-      const s = gl.createShader(t);
-      gl.shaderSource(s, x);
-      gl.compileShader(s);
-      return s;
-    },
-    prog = (v, f) => {
-      const q = gl.createProgram();
-      gl.attachShader(q, sh(gl.VERTEX_SHADER, v));
-      gl.attachShader(q, sh(gl.FRAGMENT_SHADER, f));
-      gl.linkProgram(q);
-      if (!gl.getProgramParameter(q, gl.LINK_STATUS)) {
-        console.warn(gl.getProgramInfoLog(q));
-        return null;
-      }
-      return q;
-    };
-  const Q = prog(V, F);
-  if (!Q) return plain();
-  gl.enable(gl.BLEND);
-  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-  const U = (q, s) => Object.fromEntries(s.split(" ").map((n) => [n, gl.getUniformLocation(q, n)])),
-    u = U(Q, "o k r R L C D B p"),
-    at = gl.getAttribLocation(Q, "a"),
-    grid = gl.createBuffer();
-  document.body.prepend(bx);
-  document.documentElement.classList.add("cloth");
-  let W = 0,
-    H = 0,
-    top = 0,
-    cnt = 0,
-    mx = innerWidth * 0.5,
-    my = innerHeight * 0.5,
-    ax = mx,
-    ay = my,
-    touch = false,
-    held = false,
-    seen = -1e9,
-    well = 0,
-    wv = 0,
-    down = false,
-    sw = 0,
-    sv = 0,
-    vel = 0,
-    y = scrollY,
-    t = 0,
-    on = false,
-    AMP = 22,
-    LEN = 230,
-    DEEP = 44,
-    CUP = 120,
-    edge = [],
-    past = [];
-  const B = new Float32Array(M);
-  const leaves = [...document.querySelectorAll(".leaf")],
-    curls = leaves.map((l) => {
-      const i = document.createElement("i");
-      i.className = "curl";
-      i.setAttribute("aria-hidden", "true");
-      l.append(i);
-      return i;
-    });
-  /* everything printed on the sheet, piece by piece */
-  const ink = [
-    ...document.querySelectorAll(
-      "header img,header nav,header .fit,h1,.hero .low,#macro h2,#macro p,#macro .wk li,#days h2,#days .mom,#dl,#macro .lad,#egg .lad,footer .lad,#p11 .go,#egg h2,#egg .box,#consult h2,#consult .w>div:first-child>p,#consult .crow,#path,#consult .bun,#p11 .w>p,footer h2,footer .w>p,footer .b",
-    ),
-  ].map((e) => ({ e, x: 0, y: 0, s: 0, own: getComputedStyle(e).transform != "none" }));
-  ink.forEach((q) => {
-    q.e.classList.add("sheeted");
-    if (!q.own) q.e.style.transformOrigin = "0 0";
-  });
-  const lay = (q) => {
-    q.s = 0;
-    if (q.own) q.e.style.translate = "";
-    else q.e.style.transform = "";
-  };
-  let stay = null;
-  const measure = () => {
-    const b0 = bx.getBoundingClientRect().top;
-    edge = [];
-    for (const q of ink)
-      if (q.s) {
-        lay(q);
-      }
-    for (const q of ink) {
-      const b = q.e.getBoundingClientRect();
-      q.x = b.left + b.width / 2;
-      q.y = b.top - b0 + b.height / 2;
-      q.h = b.height / 2;
-      q.w = b.width / 2;
-    }
-    const hd = document.querySelector(".roll .still-pt");
-    if (hd) {
-      const b = hd.getBoundingClientRect();
-      stay = { t: b.top - b0, h: b.height, pt: hd.pt || 0 };
-    }
-    for (const l of leaves) {
-      const b = l.getBoundingClientRect(),
-        t = b.top - b0;
-      edge.push(t + b.height);
-    }
-  };
-  const lag = (q) => {
-    const i = Math.min(q / FAR, M - 1),
-      n = Math.min(M - 2, i | 0),
-      f = i - n;
-    return B[n] * (1 - f) + B[n + 1] * f;
-  };
-  /* where any point of the sheet has gone */
-  const gone = (X, Y, py) => {
-    const x = X - ax,
-      y = Y - py,
-      d = Math.hypot(x * 0.5, y),
-      w = lag(d) * (1 - Math.exp(-d / LEN)) * (0.7 + (0.3 * X) / W),
-      g = ((DEEP * well) / CUP) * Math.pow(1 + (x * x + y * y) / (CUP * CUP), -0.85);
-    return [-x * g, w - y * g];
-  };
-  const carry = () => {
-    const Y = scrollY,
-      py = ay + Y,
-      quiet = Math.abs(well) < 0.004 && B.every((v) => Math.abs(v) < 0.06);
-    for (const q of ink) {
-      if (stay && q.e.id == "dl") q.y = Math.min(Math.max(stay.t, Y + stay.pt), stay.t + stay.h - 2 * q.h) + q.h;
-      if (quiet || q.y + q.h < Y - 80 || q.y - q.h > Y + innerHeight + 80) {
-        if (q.s) lay(q);
-        continue;
-      }
-      q.s = 1;
-      if (q.own) {
-        const d = gone(q.x, q.y, py);
-        q.e.style.translate = `${d[0].toFixed(2)}px ${d[1].toFixed(2)}px`;
-        continue;
-      }
-      /* each printed piece is bent by its four corners, so near sides are drawn in more than far ones */
-      const l = q.x - q.w,
-        t = q.y - q.h,
-        w = q.w * 2,
-        h = q.h * 2,
-        a = gone(l, t, py),
-        b = gone(l + w, t, py),
-        c = gone(l + w, t + h, py),
-        d = gone(l, t + h, py),
-        x0 = a[0],
-        y0 = a[1],
-        x1 = w + b[0],
-        y1 = b[1],
-        x2 = w + c[0],
-        y2 = h + c[1],
-        x3 = d[0],
-        y3 = h + d[1],
-        sx = x0 - x1 + x2 - x3,
-        sy = y0 - y1 + y2 - y3,
-        p1 = x1 - x2,
-        p2 = x3 - x2,
-        r1 = y1 - y2,
-        r2 = y3 - y2,
-        n = p1 * r2 - p2 * r1;
-      if (!n) continue;
-      const g = (sx * r2 - p2 * sy) / n,
-        k = (p1 * sy - sx * r1) / n;
-      q.e.style.transform = `matrix3d(${(x1 - x0 + g * x1) / w},${(y1 - y0 + g * y1) / w},0,${g / w},${(x3 - x0 + k * x3) / h},${(y3 - y0 + k * y3) / h},0,${k / h},0,0,1,0,${x0},${y0},0,1)`;
-    }
-    for (let i = 0; i < curls.length; i++) {
-      const b = edge[i] - Y;
-      if (b > -120 && b < innerHeight + 120)
-        curls[i].style.transform =
-          `scale(${(1 + 0.22 * Math.min(1, Math.abs(lag(Math.abs(b - ay))) / AMP)).toFixed(3)})`;
-    }
-  };
-  /* the canvas lies in the page, so the dots scroll with the words and never swim */
-  const place = (force) => {
-    const m = (H - innerHeight) / 2,
-      max = Math.max(0, bx.clientHeight - H),
-      want = Math.min(max, Math.max(0, scrollY - m));
-    if (force || Math.abs(want - top) > m * 0.55) {
-      top = want;
-      cv.style.transform = `translateY(${top}px)`;
-    }
-  };
-  const draw = () => {
-    gl.clearColor(0, 0, 0, 0);
-    gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.bindBuffer(gl.ARRAY_BUFFER, grid);
-    gl.enableVertexAttribArray(at);
-    gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
-    gl.uniform1f(u.o, top);
-    gl.uniform1fv(u.B, B);
-    gl.uniform1f(u.C, CUP);
-    gl.uniform1f(u.D, DEEP);
-    gl.uniform3f(u.p, ax, ay + scrollY, well);
-    gl.drawArrays(gl.POINTS, 0, cnt);
-    gl.disableVertexAttribArray(at);
-    carry();
-  };
-  const size = () => {
-    const k = Math.min(2, devicePixelRatio || 1);
-    W = bx.clientWidth;
-    H = Math.round(innerHeight * 1.9);
-    AMP = W < 821 ? 22 : 28;
-    LEN = W < 821 ? 165 : 240;
-    DEEP = W < 821 ? 50 : 66;
-    CUP = W < 821 ? 120 : 185;
-    cv.width = Math.round(W * k);
-    cv.height = Math.round(H * k);
-    cv.style.width = W + "px";
-    cv.style.height = H + "px";
-    gl.viewport(0, 0, cv.width, cv.height);
-    gl.useProgram(Q);
-    gl.uniform2f(u.r, W, H);
-    gl.uniform1f(u.k, k);
-    gl.uniform1f(u.R, W < 821 ? 92 : 150);
-    gl.uniform1f(u.L, LEN);
-    const c = Math.ceil(W / 26) + 4,
-      n = Math.ceil(H / 26) + 6,
-      b = new Float32Array(c * n * 2);
-    cnt = c * n;
-    for (let i = 0; i < cnt; i++) {
-      b[i * 2] = (i % c) - 2;
-      b[i * 2 + 1] = ((i / c) | 0) - 3;
-    }
-    gl.bindBuffer(gl.ARRAY_BUFFER, grid);
-    gl.bufferData(gl.ARRAY_BUFFER, b, gl.STATIC_DRAW);
-    measure();
-    place(true);
-    draw();
-    wake();
-  };
-  /* the weight lands, sinks, and springs flat when it is lifted. A mouse is lighter than a finger, and stops weighing once it rests */
-  const press = () => (held ? 1 : down ? 0.3 : 0);
-  const sink = (dt) => {
-    // a mouse presses far more lightly than a finger: about a third as deep
-    const want = press() || (!touch && performance.now() - seen < 900 ? 0.15 : 0);
-    for (let i = 0, s = dt / 3000; i < 3; i++) {
-      wv += ((want - well) * (want ? 85 : 62) - wv * (want ? 16 : 14)) * s;
-      well += wv * s;
-    }
-    return Math.max(Math.abs(want - well), Math.abs(wv) * 0.1);
-  };
-  const step = (now) => {
-    const dt = Math.min(48, Math.max(1, now - t));
-    t = now;
-    const ny = scrollY,
-      ds = ny - y,
-      jump = Math.abs(ds) > innerHeight * 1.5,
-      raw = jump ? 0 : ds / dt;
-    y = ny;
-    vel += (raw - vel) * (1 - Math.exp(-dt / 45));
-    /* a finger holds one spot of the page, so that spot travels with the page; a mouse stays where it is on the screen */
-    if (touch) {
-      if (!held) my -= ds;
-      ay -= ds;
-    }
-    ay = Math.max(-innerHeight * 1.2, Math.min(innerHeight * 2.2, ay));
-    const ease = Math.abs(sw) < 0.6 && Math.abs(well) < 0.04 ? 1 : 1 - Math.exp(-dt / (touch ? 80 : 130)),
-      ty = Math.max(-innerHeight * 1.2, Math.min(innerHeight * 2.2, my));
-    ax += (mx - ax) * ease;
-    ay += (ty - ay) * ease;
-    const aim = AMP * Math.tanh(vel * 0.85);
-    for (let i = 0, s = dt / 3000; i < 3; i++) {
-      sv += ((aim - sw) * 120 - sv * 18) * s;
-      sw += sv * s;
-    }
-    past.unshift([now, sw]);
-    while (past.length > 2 && now - past[past.length - 2][0] > M * GAP) past.pop();
-    for (let n = 0, i = 0; n < M; n++) {
-      const w = now - n * GAP;
-      while (i < past.length - 1 && past[i][0] > w) i++;
-      const b = past[i],
-        a = past[Math.max(0, i - 1)];
-      B[n] = a == b || w <= b[0] ? b[1] : b[1] + ((a[1] - b[1]) * (w - b[0])) / (a[0] - b[0]);
-    }
-    const live = sink(dt),
-      ring = B.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
-    place();
-    shine();
-    draw();
-    if (live > 0.004 || ring > 0.06 || Math.abs(sv) > 0.5 || Math.abs(vel) > 0.004 || performance.now() - seen < 300)
-      requestAnimationFrame(step);
-    else {
-      sw = sv = vel = 0;
-      past = [];
-      B.fill(0);
-      wv = 0;
-      well = press();
-      draw();
-      on = false;
-    }
-  };
-  const wake = (back) => {
-    if (on) return;
-    on = true;
-    t = performance.now() - (back ? 16 : 0);
-    if (!back) y = scrollY;
-    past = [];
-    requestAnimationFrame(step);
-  };
-  const hand = (e) => {
-    const q = e.touches ? e.touches[0] : e;
-    if (!q || (e.pointerType && e.pointerType != "mouse")) return;
-    if (!e.touches && performance.now() - seen < 900 && touch) return;
-    touch = !!e.touches;
-    if (e.type == "touchstart") held = true;
-    mx = q.clientX;
-    my = q.clientY;
-    seen = performance.now();
-    wake();
-  };
-  addEventListener("scroll", () => wake(true), { passive: true });
-  for (const n of ["pointermove", "touchstart", "touchmove"]) addEventListener(n, hand, { passive: true });
-  addEventListener(
-    "mousedown",
-    () => {
-      if (!touch) {
-        down = true;
-        wake();
-      }
-    },
-    { passive: true },
-  );
-  addEventListener(
-    "mouseup",
-    () => {
-      down = false;
-      seen = performance.now();
-      wake();
-    },
-    { passive: true },
-  );
-  addEventListener("dragend", () => {
-    down = false;
-    wake();
-  });
-  for (const n of ["touchend", "touchcancel"])
-    addEventListener(
-      n,
-      () => {
-        held = false;
-        wake();
-      },
-      { passive: true },
-    );
-  let rw = innerWidth,
-    rh = innerHeight;
-  addEventListener("resize", () => {
-    if (innerWidth != rw || Math.abs(innerHeight - rh) > 160) {
-      rw = innerWidth;
-      rh = innerHeight;
-      size();
-    }
-  });
-  new ResizeObserver(() => {
-    measure();
-    place(true);
-    draw();
-  }).observe(bx);
-  document.fonts && document.fonts.ready.then(measure);
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) wake();
-  });
-  cv.addEventListener("webglcontextlost", () => {
-    on = true;
-    ink.forEach(lay);
-    bx.remove();
-    document.documentElement.classList.remove("cloth");
-  });
-  shine();
-  size();
-})();
+paper(
+  ".go,.do,.bar,.lid",
+  "header img,header nav,header .fit,h1,.hero .low,#macro h2,#macro p,#macro .wk li,#days h2,#days .mom,#dl,#macro .lad,#egg .lad,footer .lad,#p11 .go,#egg h2,#egg .box,#consult h2,#consult .w>div:first-child>p,#consult .crow,#path,#consult .bun,#p11 .w>p,footer h2,footer .w>p,footer .b",
+);
 
 // Counted last, so a click that opened the Fit Call chat is told apart from one that opened an email.
 trackCallsToAction();
@@ -2927,5 +2178,6 @@ trackCallsToAction();
   };
   const id = decodeURIComponent(location.hash.slice(1));
   const land = document.getElementById(moved[id] || id);
+  if (land && land.tagName == "DETAILS") land.open = true;
   if (land) document.fonts.ready.then(() => requestAnimationFrame(() => land.scrollIntoView()));
 }
