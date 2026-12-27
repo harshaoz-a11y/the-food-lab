@@ -1,0 +1,1193 @@
+/* Protein 11: he has got fit, he lands, and the story of the bar turns round him on the jute from its wrapper */
+.mini.big {
+  height: 100%;
+  width: auto;
+}
+.mini.big .hd {
+  transform: none;
+}
+.mini.big.glance .e2,
+.mini.big.glance .m1 {
+  display: block;
+}
+.mini.big.glance {
+  --ey: 3px;
+}
+.mini.big .hb {
+  animation: none;
+}
+.act {
+  height: 420svh;
+}
+.act.leaf::after {
+  display: none;
+}
+.stay {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+}
+.show {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template: 0.82fr 1fr / minmax(0, 0.62fr) minmax(0, 1fr);
+  column-gap: 30px;
+  padding-bottom: 26px;
+}
+.opener {
+  align-self: end;
+  padding-bottom: 5vh;
+}
+.opener h1 {
+  font-size: clamp(56px, 6.4vw, 108px);
+}
+.lede3 {
+  margin-top: 16px;
+  font-size: 23px;
+  max-width: 17em;
+  text-wrap: balance;
+}
+.stage {
+  grid-area: 1 / 2 / 3 / 3;
+  position: relative;
+  min-height: 0;
+}
+.fitman {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: var(--man, 70%);
+  aspect-ratio: 320/300;
+  transform: translateX(-50%);
+  z-index: 10;
+  pointer-events: none;
+}
+.rope {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 0;
+  fill: none;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.rope.near {
+  z-index: 11;
+}
+.ringed .rope {
+  opacity: 1;
+}
+.rope path:nth-child(1) {
+  fill: #c99b5c;
+  stroke: #4d3216;
+  stroke-width: 1.3;
+}
+.rope path:nth-child(2) {
+  stroke: #6e4a22;
+  stroke-width: 1.15;
+}
+.rope path:nth-child(3) {
+  stroke: #f6dcae;
+  stroke-width: 1.1;
+}
+.rope.far path:nth-child(1) {
+  fill: #ab8049;
+}
+.rope.far path:nth-child(3) {
+  stroke: #d8b57e;
+}
+.rope.near {
+  filter: drop-shadow(0 5px 3px #1d3c5647);
+}
+/* the floor: soft pools under the ring and under each card */
+.ground {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s;
+}
+.ringed .ground {
+  opacity: 1;
+}
+.ground i {
+  position: absolute;
+  left: -100px;
+  top: -50px;
+  width: 200px;
+  height: 100px;
+  will-change: transform;
+  background: radial-gradient(closest-side, #3b566c73, #5a7d9a30 45%, #5a7d9a00);
+}
+.ground .hoop {
+  top: -100px;
+  height: 200px;
+  background: radial-gradient(closest-side, #5a7d9a00 76%, #3b566c33 88%, #5a7d9a00);
+}
+/* a card: thick white board in a thin steel rim, the picture mounted behind a cut window */
+.card3 {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--cw);
+  height: var(--ch);
+  margin: 0 0 0 calc(var(--cw) / -2);
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 2px solid #0000;
+  border-radius: 7px;
+  background:
+    linear-gradient(170deg, #fff 40%, #f1f7fc) padding-box,
+    linear-gradient(125deg, #fff, #90a4b6 16%, #f7fbfe 30%, #72889b 47%, #fff 60%, #a7b8c6 74%, #5f7689 88%, #e8eff5)
+      border-box;
+  transform-origin: 50% -14px;
+  will-change: transform;
+  box-shadow:
+    0 0 0 0.6px #6f859980,
+    calc(var(--tilt, 0) * -1px) 1px 0 #dbe7f1,
+    calc(var(--tilt, 0) * -2px) 2px 0 #b9ccdc,
+    calc(var(--tilt, 0) * -3px) 3px 0 #8fa8bc,
+    0 4px 4px -1px #2439494f,
+    0 12px 14px -7px #33536b5e,
+    0 26px 26px -18px #33536b66;
+  opacity: 0;
+  transition: opacity 0.4s;
+  -webkit-tap-highlight-color: transparent;
+}
+.card3.up {
+  opacity: 1;
+}
+.card3:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+/* a steel eyelet, and the loop of jute that holds it to the ring */
+.hook {
+  position: absolute;
+  left: 50%;
+  top: -16px;
+  width: 11px;
+  height: 27px;
+  margin-left: -5.5px;
+  border-radius: 7px;
+  border: 3px solid #c99b5c;
+  box-shadow:
+    0 0 0 1px #4d3216,
+    inset 0 0 0 1px #4d3216,
+    2px 3px 3px #1d3c5640;
+  z-index: 2;
+}
+.hook::after {
+  content: "";
+  position: absolute;
+  left: -6px;
+  bottom: -8px;
+  width: 17px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2.5px solid #8ea3b5;
+  border-color: #6d8497 #b9c9d6 #f7fbfe #92a6b7;
+  border-top-color: #0000;
+  clip-path: inset(40% 0 0 0);
+}
+/* a glint on the window only, so the words stay clear; it slides as the card turns */
+.card3 .face3 > .glass {
+  inset: 0;
+  width: auto;
+  height: auto;
+  overflow: hidden;
+  border-radius: 3px;
+  pointer-events: none;
+}
+.glass i {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+  background: linear-gradient(
+    112deg,
+    #fff0 30%,
+    #ffffff6b 30.5%,
+    #ffffff1f 43%,
+    #fff0 43.5%,
+    #fff0 47%,
+    #ffffff47 47.5%,
+    #fff0 51%
+  );
+}
+/* what is further away is paler */
+.veil {
+  position: absolute;
+  inset: 0;
+  border-radius: 5px;
+  background: #eef5fa;
+  opacity: 0;
+  will-change: opacity;
+  pointer-events: none;
+}
+.card3 .face3 {
+  position: absolute;
+  inset: 6% 4.5% 25%;
+  border-radius: 3px;
+  background: linear-gradient(#e9f1f8, #f9fcfe 45%, #fff);
+  box-shadow:
+    inset 0 3px 5px #2f5f8a4d,
+    inset 2px 0 3px -1px #2f5f8a2e,
+    inset 0 0 0 0.7px #8fa8bc80,
+    0 1.5px 0 #fff;
+}
+.card3 .face3 > :not(.glass) {
+  position: absolute;
+  inset: 5% 4%;
+  width: 92%;
+  height: 90%;
+  object-fit: contain;
+}
+/* the bar is too big for its window, so it stands out of it */
+.card3 .face3 > img {
+  inset: -9% -3% auto;
+  width: 106%;
+  height: 112%;
+  max-width: none;
+  filter: drop-shadow(2px 4px 2px #1d2f3e59) drop-shadow(4px 13px 9px #2f5f8a6b);
+}
+.card3 .face3 > svg {
+  filter: drop-shadow(1px 3px 2px #2f5f8a4d);
+}
+.card3 b {
+  position: absolute;
+  inset: auto 0 5.5%;
+  white-space: nowrap;
+  font: 400 calc(var(--cw) * 0.098)/1.1 "IM Fell Double Pica", Georgia, serif;
+  text-align: center;
+}
+.card3 svg {
+  overflow: visible;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.card3 svg text {
+  font: 400 13px "EB Garamond", Georgia, serif;
+  fill: var(--soft);
+  stroke: none;
+  text-anchor: middle;
+}
+.card3 svg .f {
+  fill: var(--ink);
+}
+.card3 svg .wh {
+  fill: #fdfeff;
+}
+.card3 svg .rd {
+  stroke: var(--red);
+}
+.card3 svg .ju {
+  stroke: #b98a4c;
+  stroke-width: 3;
+}
+.tells {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  align-self: start;
+  min-height: 190px;
+}
+.tells li {
+  grid-area: 1/1;
+}
+.js .tells li {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition:
+    opacity 0.35s,
+    transform 0.35s,
+    visibility 0s 0.35s;
+}
+.js .tells li.on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.7s 0.25s,
+    transform 0.7s 0.25s;
+}
+.tells h2 {
+  font-size: clamp(28px, 2.7vw, 42px);
+  line-height: 1.12;
+  max-width: 11em;
+  text-wrap: balance;
+}
+.tells p {
+  margin-top: 12px;
+  max-width: 21em;
+  color: var(--soft);
+}
+.quip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 13;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.quip.on {
+  opacity: 1;
+}
+.puffs {
+  position: absolute;
+  z-index: 9;
+  width: 0;
+  height: 0;
+}
+.puffs svg {
+  position: absolute;
+  left: -22px;
+  top: -16px;
+  width: 44px;
+  overflow: visible;
+  fill: #fdfeff;
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  animation: puff 0.75s ease-out forwards;
+}
+@keyframes puff {
+  from {
+    transform: translate(calc(var(--x) * 0.55), 0) scale(0.4);
+    opacity: 0.9;
+  }
+  to {
+    transform: translate(var(--x), var(--y)) scale(1.15) rotate(var(--r));
+    opacity: 0;
+  }
+}
+@media (max-width: 820px) {
+  .p11page header .w {
+    padding-block: 14px 6px;
+  }
+  .show {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 18px;
+  }
+  .opener {
+    align-self: auto;
+    padding: 4px 0 0;
+  }
+  .opener h1 {
+    font-size: clamp(42px, 13vw, 60px);
+  }
+  .lede3 {
+    margin-top: 4px;
+    font-size: clamp(15px, 4.45vw, 20px);
+    line-height: 1.3;
+    max-width: none;
+    white-space: nowrap;
+  }
+  .stage {
+    flex: 1;
+    margin-inline: calc(var(--g) * -1);
+  }
+  .tells {
+    min-height: 118px;
+    margin-top: 14px;
+    text-align: center;
+  }
+  .tells h2 {
+    font-size: 27px;
+    max-width: none;
+  }
+  .tells p {
+    margin: 5px auto 0;
+    font-size: 18px;
+    line-height: 1.3;
+  }
+}
+@media (max-width: 820px) and (max-height: 640px) {
+  .lede3 {
+    display: none;
+  }
+  .tells {
+    min-height: 92px;
+    margin-top: 8px;
+  }
+  .tells h2 {
+    font-size: 23px;
+  }
+  .tells p {
+    font-size: 16px;
+  }
+}
+/* a phone on its side: he and the words stand next to each other */
+@media (max-height: 460px) and (min-width: 560px) {
+  .p11page header .w {
+    padding-block: 8px 0;
+  }
+  .show {
+    display: grid;
+    grid-template: auto 1fr / minmax(0, 0.7fr) minmax(0, 1fr);
+    padding-bottom: 8px;
+  }
+  .opener h1 {
+    font-size: 38px;
+  }
+  .stage {
+    margin: 0;
+  }
+  .tells {
+    min-height: 0;
+    text-align: left;
+  }
+  .tells p {
+    margin-inline: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .puffs {
+    display: none;
+  }
+  .js .tells li,
+  .card3 {
+    transition: none;
+  }
+}
+/* the cards open: a board that grows into the page, and a scene in each */
+.p11page header {
+  position: relative;
+  z-index: 40;
+}
+.show.under {
+  opacity: 0;
+  pointer-events: none;
+}
+.act.leaf {
+  padding-block: 0;
+}
+.p-ask {
+  margin-left: auto;
+  color: var(--ink);
+  font-size: 19px;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+}
+#order {
+  position: absolute;
+  bottom: 100svh;
+}
+#sheet3 {
+  position: absolute;
+  z-index: 30;
+  opacity: 0;
+  pointer-events: none;
+  border: 2px solid #0000;
+  border-radius: 7px;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(125deg, #fff, #90a4b6 16%, #f7fbfe 30%, #72889b 47%, #fff 60%, #a7b8c6 74%, #5f7689 88%, #e8eff5) border-box;
+  box-shadow:
+    0 0 0 0.6px #6f859980,
+    0 3px 0 #8fa8bc,
+    0 12px 14px -7px #33536b5e,
+    0 30px 40px -18px #33536b66;
+}
+.p-room {
+  position: absolute;
+  inset: 0;
+  z-index: 31;
+  opacity: 0;
+  pointer-events: none;
+}
+.p-beats {
+  position: absolute;
+  left: var(--g);
+  top: 0;
+  bottom: 0;
+  width: 29%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  align-content: center;
+}
+.p-beats li {
+  grid-area: 1/1;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
+}
+.p-beats li.on {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.55s 0.2s,
+    transform 0.55s 0.2s;
+}
+.p-beats h3 {
+  margin: 0;
+  font: 400 clamp(38px, 3.7vw, 60px)/1.06 "IM Fell Double Pica", Georgia, serif;
+  text-wrap: balance;
+}
+.p-beats p {
+  margin: 16px 0 0;
+  max-width: 19em;
+}
+.p-beats .pen {
+  display: block;
+  color: var(--red);
+  margin-bottom: 4px;
+}
+.p-set {
+  position: absolute;
+  left: 38%;
+  right: 0;
+  top: 80px;
+  bottom: 20px;
+}
+.p-ghost,
+.p-clock {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.p-day {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+}
+/* what is in the bar, hung in balance from a nail in the page */
+.p-lift {
+  position: absolute;
+  inset: 0;
+}
+/* on a short screen the view follows it down, and what has been read slips away under the top */
+.long .p-set {
+  -webkit-mask: linear-gradient(#0000, #000 22px);
+  mask: linear-gradient(#0000, #000 22px);
+}
+.p-thr {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+}
+.p-thr path:nth-of-type(1) {
+  stroke: #3b566c;
+  stroke-width: 3;
+  opacity: 0.09;
+  transform: translate(9px, 13px);
+}
+.p-thr path:nth-of-type(2) {
+  stroke: #57697a;
+  stroke-width: 1.3;
+}
+.p-rod,
+.p-hung {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.p-rod {
+  width: 1px;
+  height: 1px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-linecap: round;
+  filter: drop-shadow(9px 13px 3px #3b566c38);
+}
+.p-rod path:nth-of-type(2) {
+  stroke: #9fb4c5;
+}
+.p-rod path:nth-of-type(3) {
+  stroke: #fff;
+  transform: translateY(-0.6px);
+}
+.p-rod circle {
+  stroke-width: 1.4;
+}
+.p-hung {
+  left: calc(-62px * var(--c));
+  top: calc(-4px * var(--c));
+  width: calc(124px * var(--c));
+  height: calc(64px * var(--c));
+  transform-origin: calc(62px * var(--c)) calc(4px * var(--c));
+  filter: drop-shadow(9px 14px 4px #3b566c4d);
+  opacity: calc(0.3 * var(--o));
+  transition: opacity 0.5s;
+}
+.p-hung.on {
+  opacity: var(--o);
+  transition-duration: 0.16s;
+}
+.p-shelf {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 5px;
+  border: 1.4px solid var(--ink);
+  border-radius: 3px;
+  background: linear-gradient(#fff, #a9bccb 45%, #5f7688);
+  box-shadow: 9px 13px 5px #3b566c38;
+}
+.p-col {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.p-tags {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.p-tags li {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: max-content;
+  text-align: center;
+  line-height: 1.06;
+  will-change: transform;
+  opacity: 0.55;
+  transition: opacity 0.4s;
+}
+.p-tags li.on {
+  opacity: 1;
+}
+.p-tags b {
+  display: block;
+  max-width: 9.4em;
+  font: 400 1.08em/1.1 "IM Fell Double Pica", Georgia, serif;
+}
+.p-tags.wide b {
+  max-width: none;
+}
+.p-tags .pen {
+  font-size: 1.24em;
+  line-height: 1;
+  color: var(--red);
+}
+.p-head {
+  position: absolute;
+  left: var(--g);
+  top: 80px;
+  bottom: 40px;
+  width: 28%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.told .p-head {
+  opacity: 1;
+}
+.p-head h3 {
+  margin: 0;
+  font: 400 clamp(34px, 3.5vw, 56px)/1.06 "IM Fell Double Pica", Georgia, serif;
+  text-wrap: balance;
+}
+.p-head p {
+  margin: 16px 0 0;
+}
+/* read it whenever you like: it is all there, and it is inked in as it happens */
+.p-say {
+  position: absolute;
+  left: var(--g);
+  top: 80px;
+  bottom: 40px;
+  width: 30%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.42em;
+  font: 400 clamp(23px, 2.15vw, 34px)/1.2 "IM Fell Double Pica", Georgia, serif;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.told .p-say {
+  opacity: 1;
+}
+.p-say > * {
+  text-wrap: balance;
+  opacity: 0.57;
+  transition: opacity 0.5s;
+}
+.p-say > .on {
+  opacity: 1;
+}
+.p-when {
+  gap: 0.7em;
+}
+.p-when li {
+  display: grid;
+  grid-template-columns: 5.9em 1fr;
+  align-items: baseline;
+  font: 400 clamp(18px, 1.55vw, 24px)/1.25 "EB Garamond", Georgia, serif;
+}
+.p-when b {
+  display: block;
+  font: 400 1.42em/1.1 "IM Fell Double Pica", Georgia, serif;
+}
+.p-when .pen {
+  grid-row: span 2;
+  font-size: 1.32em;
+  line-height: 1.1;
+  white-space: nowrap;
+  color: var(--red);
+}
+.p-day .hh > path {
+  fill: none;
+  stroke-linecap: round;
+}
+/* faint until the bar arrives, and then all there */
+.p-day .in {
+  opacity: 0.42;
+  transition: opacity 0.4s;
+}
+.p-day .next .in {
+  opacity: 0.68;
+}
+.p-day .fed .in {
+  opacity: 1;
+  animation: glad 0.55s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+.p-day .now,
+.p-day .fed .was {
+  display: none;
+}
+.p-day .fed .now {
+  display: inline;
+}
+@keyframes glad {
+  30% {
+    transform: translateY(-9px) scale(0.98, 1.03);
+  }
+  72% {
+    transform: scale(1.03, 0.97);
+  }
+}
+.p-ghost svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.p-ghost text {
+  font: 400 13px "EB Garamond", Georgia, serif;
+  fill: var(--soft);
+  stroke: none;
+  text-anchor: middle;
+}
+.p-ghost .f {
+  fill: var(--ink);
+}
+.p-ghost .wh {
+  fill: #fdfeff;
+}
+.p-ghost .rd {
+  stroke: var(--red);
+}
+.p-ghost .ju {
+  stroke: #b98a4c;
+  stroke-width: 3;
+}
+.p-run {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  fill: none;
+}
+.p-run .thin,
+.p-run .bare path {
+  vector-effect: non-scaling-stroke;
+}
+.p-run text.pen {
+  font-family: "La Belle Aurore", cursive;
+  fill: var(--ink);
+  -webkit-text-stroke: 0;
+}
+.p-note {
+  position: absolute;
+  inset: 0 0 auto;
+  margin: 0;
+  text-align: center;
+  font-size: 16px;
+  font-style: italic;
+  color: var(--soft);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.p-note.on {
+  opacity: 1;
+}
+.p-clock {
+  border-radius: 50%;
+  box-shadow:
+    0 6px 8px -2px #24394966,
+    0 26px 34px -10px #33536b75;
+}
+.p-clock svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--ink);
+  stroke-linecap: round;
+}
+/* the hill comes in from the margin, not from an edge */
+@media (min-width: 821px) {
+  .p-run {
+    -webkit-mask: linear-gradient(90deg, #0000, #000 14%);
+    mask: linear-gradient(90deg, #0000, #000 14%);
+  }
+  .p-ask {
+    margin-left: 34px;
+  }
+}
+/* the last page */
+.stage {
+  transform-origin: 50% 0;
+}
+.p-order {
+  grid-area: 2/1;
+  align-self: start;
+  opacity: 0;
+  pointer-events: none;
+}
+.p-order.on {
+  pointer-events: auto;
+}
+.p-order h2 {
+  font-size: clamp(30px, 3vw, 46px);
+  line-height: 1.1;
+}
+.p-order p {
+  margin: 12px 0 0;
+  max-width: 21em;
+}
+.p-order .cost b {
+  font: 400 1.5em/1 "IM Fell Double Pica", Georgia, serif;
+}
+.p-order s,
+.p-order small,
+.p-foot .soft {
+  color: var(--soft);
+}
+.p-order small {
+  display: block;
+  font-size: 0.86em;
+}
+.p-order .go {
+  margin-top: 20px;
+}
+.p-foot h2 {
+  font-size: clamp(34px, 4vw, 60px);
+}
+.p-foot p {
+  max-width: 34em;
+  margin: 18px auto 0;
+}
+@media (max-width: 820px) {
+  .p-beats {
+    right: var(--g);
+    top: 70px;
+    bottom: auto;
+    width: auto;
+    height: 176px;
+    align-content: start;
+    text-align: center;
+  }
+  .p-beats h3 {
+    font-size: 34px;
+  }
+  .p-beats p {
+    margin: 7px auto 0;
+    font-size: 18.5px;
+    line-height: 1.32;
+    text-wrap: balance;
+  }
+  .p-beats .pen {
+    font-size: 27px;
+    margin-bottom: 0;
+  }
+  .p-set {
+    left: 0;
+    top: 246px;
+    bottom: 14px;
+  }
+  .p-say {
+    display: block;
+    top: 68px;
+    bottom: auto;
+    right: var(--g);
+    width: auto;
+    font-size: clamp(17.5px, 5vw, 21px);
+    line-height: 1.24;
+    text-align: center;
+    text-wrap: pretty;
+  }
+  .p-head {
+    right: var(--g);
+    top: 62px;
+    bottom: auto;
+    width: auto;
+    display: block;
+    text-align: center;
+  }
+  .p-head h3 {
+    font-size: clamp(21px, 6.2vw, 27px);
+  }
+  .p-head p {
+    display: none;
+  }
+  .p-bal .p-set {
+    top: 58px;
+    bottom: 6px;
+  }
+  .p-when li {
+    grid-template-columns: 4.7em 1fr;
+    font-size: clamp(15px, 4.25vw, 17.5px);
+    line-height: 1.52;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .p-when b {
+    display: inline;
+    font-size: 1.1em;
+  }
+  .p-when .pen {
+    grid-row: auto;
+    font-size: 1.24em;
+  }
+  .p-when li {
+    display: flex;
+    gap: 0.3em;
+  }
+  .p-when .pen {
+    flex: none;
+    width: 3.75em;
+  }
+  .p-order {
+    position: absolute;
+    inset: auto var(--g) 18px;
+    text-align: center;
+  }
+  .p-order h2 {
+    font-size: 30px;
+    max-width: none;
+  }
+  .p-order p {
+    margin: 7px auto 0;
+    font-size: 17.5px;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  .p-order .go {
+    margin-top: 14px;
+  }
+}
+@media (max-width: 820px) and (max-height: 640px) {
+  .p-beats {
+    top: 58px;
+    height: 128px;
+  }
+  .p-beats h3 {
+    font-size: 27px;
+  }
+  .p-beats p {
+    font-size: 16px;
+    margin-top: 4px;
+  }
+  .p-beats .pen {
+    font-size: 22px;
+  }
+  .p-set {
+    top: 186px;
+    bottom: 8px;
+  }
+  .p-order h2 {
+    font-size: 25px;
+  }
+  .p-order p {
+    font-size: 15.5px;
+    margin-top: 4px;
+  }
+  .p-order .go {
+    margin-top: 9px;
+    min-height: 46px;
+  }
+}
+@media (max-width: 350px) {
+  .p-when li {
+    font-size: 13.6px;
+  }
+  .p-when .pen {
+    font-size: 1.1em;
+    width: 4em;
+  }
+}
+@media (max-height: 460px) and (min-width: 560px) {
+  .p-say {
+    top: 46px;
+    bottom: 6px;
+    width: 38%;
+    display: flex;
+    gap: 0.25em;
+    font-size: 17px;
+    text-align: left;
+  }
+  .p-when li {
+    font-size: 14px;
+  }
+  .p11page nav {
+    gap: 20px;
+    font-size: 15.5px;
+  }
+  .p11page nav a {
+    padding: 4px 0;
+    white-space: nowrap;
+  }
+  .p-ask {
+    margin-left: 0;
+    font-size: 16px;
+  }
+  .p-order .why {
+    display: none;
+  }
+  .p-note {
+    inset: 0 24px auto 0;
+    text-align: right;
+    font-size: 14px;
+  }
+  .p-beats {
+    top: 50px;
+    bottom: 0;
+    height: auto;
+    right: auto;
+    width: 34%;
+    align-content: center;
+    text-align: left;
+  }
+  .p-beats h3 {
+    font-size: 29px;
+  }
+  .p-beats p {
+    font-size: 17px;
+    margin-inline: 0;
+  }
+  .p-head {
+    top: 46px;
+    bottom: 6px;
+    width: 34%;
+    right: auto;
+    display: flex;
+    text-align: left;
+  }
+  .p-head h3 {
+    font-size: 29px;
+  }
+  .p-set,
+  .p-bal .p-set {
+    left: 42%;
+    top: 46px;
+    bottom: 6px;
+  }
+  .p-order {
+    position: static;
+    text-align: left;
+  }
+  .p-order h2 {
+    font-size: 24px;
+  }
+  .p-order p {
+    margin: 4px 0 0;
+    font-size: 15px;
+  }
+  .p-order .go {
+    margin-top: 8px;
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .p-beats li,
+  .p-say,
+  .p-say > *,
+  .p-tags li,
+  .p-hung,
+  .p-head,
+  .p-day .in,
+  .p-note {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+/* without scripts it is simply read from top to bottom */
+body:not(.js) .act,
+body:not(.js) .stay {
+  position: static;
+  height: auto;
+  overflow: visible;
+}
+body:not(.js) :is(.p-room, .p-beats, .p-say, .p-head, .p-tags, .p-order) {
+  position: static;
+  width: auto;
+  height: auto;
+  opacity: 1;
+  pointer-events: auto;
+}
+body:not(.js) .p-room {
+  padding: 30px var(--g);
+}
+body:not(.js) :is(.p-beats li, .p-say > *, .p-tags li) {
+  position: static;
+  grid-area: auto;
+  opacity: 1;
+  transform: none;
+  margin-top: 24px;
+}
+body:not(.js) .p-set {
+  display: none;
+}

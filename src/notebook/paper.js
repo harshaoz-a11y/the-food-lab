@@ -407,4 +407,16 @@ float j=h(i+7.);z=(2.1+1.5*h(i+53.))*k;gl_PointSize=z+2.;v=(.1+.17*j)*(1.+.5*cla
   });
   shine();
   size();
+  // something heavy lands on the sheet, and it gives for a moment
+  return {
+    drop: (x, y) => {
+      if (held) return;
+      touch = false;
+      mx = ax = x;
+      my = ay = y;
+      seen = performance.now() - 700;
+      wv += 26;
+      wake();
+    },
+  };
 };

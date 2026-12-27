@@ -4701,12 +4701,17 @@ footer .b a:focus-visible {
 }
 /* keeps both pages up while it turns; the script lets go when it is done */
 ::view-transition-group(leaf-turn) {
-  animation: held 3s linear;
+  animation: held 4s linear;
 }
 @keyframes held {
   to {
     opacity: 1;
   }
+}
+html[data-turn="push"]::view-transition-old(root) {
+  z-index: 1;
+  transform: var(--shove);
+  transform-origin: 50% 100%;
 }
 html[data-turn="over"]::view-transition-old(root),
 html[data-turn="back"]::view-transition-new(root) {

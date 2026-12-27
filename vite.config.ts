@@ -12,7 +12,7 @@ const reactPages = (): Plugin => ({
     server.middlewares.use((req, res, next) => {
       const url = (req.url ?? "/").split("?")[0];
       if (url === "/consults") return void res.writeHead(307, { Location: "/consults/" }).end();
-      if (url !== "/" && url !== "/consults/" && !/[.@]/.test(url) && req.headers.accept?.includes("text/html")) req.url = "/app.html";
+      if (url !== "/" && url !== "/consults/" && url !== "/protein-11/" && !/[.@]/.test(url) && req.headers.accept?.includes("text/html")) req.url = "/app.html";
       next();
     });
   },
@@ -24,7 +24,7 @@ export default defineConfig(() => ({
     port: 8080,
   },
   build: {
-    rollupOptions: { input: ["index.html", "consults/index.html", "app.html"].map((page) => path.resolve(__dirname, page)) },
+    rollupOptions: { input: ["index.html", "consults/index.html", "protein-11/index.html", "app.html"].map((page) => path.resolve(__dirname, page)) },
   },
   plugins: [reactPages(), dyadComponentTagger(), react(), svgr({ include: "**/*.svg?react" })],
   resolve: {
