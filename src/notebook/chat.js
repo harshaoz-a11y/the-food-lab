@@ -6,6 +6,7 @@ export const chat = (still) => {
   const got = {};
   let step = "",
     days,
+    booked,
     calendar;
   const same = (...a) => a.map((x) => [x, x]);
 
@@ -52,11 +53,31 @@ export const chat = (still) => {
     }
   };
 
+  // Everything read back, and one tap to book it.
+  const day = () => days?.find((x) => x.date == got.date);
+  const hour = () => day()?.times.find((t) => t.at == got.time);
+  const when = () => [day().label.replace(",", ""), hour().label.toLowerCase()];
+  const review = async () => {
+    step = "";
+    p.offer([], "");
+    await p.say(`${when().join(", ")}. Twenty minutes, free. All good?`);
+    p.press("Book my call", () => {
+      p.put("Book my call", "you");
+      send();
+    });
+    step = "review";
+    p.offer([["day", "another time"]], "", { hint: "tap to book" });
+  };
+
   const send = async () => {
     step = "";
     p.offer([], "");
     const r = await p.during(post("book", got));
-    if (r.ok) return thanks();
+    if (r.ok) {
+      window.gtag && window.gtag("event", "fit_call_booked", { location: "fit_call_chat" });
+      booked = when();
+      return r.told === false ? p.carry(letter(r.id), thanks) : thanks();
+    }
     if (r.why == "taken" && r.days) {
       days = r.days;
       got.time = "";
@@ -78,30 +99,29 @@ export const chat = (still) => {
   };
 
   const thanks = () => {
-    window.gtag && window.gtag("event", "fit_call_booked", { location: "fit_call_chat" });
-    const d = days.find((x) => x.date == got.date);
     p.thanks(
       got.name,
-      [d.label.replace(",", ""), d.times.find((t) => t.at == got.time).label.toLowerCase()],
+      booked,
       ["Twenty minutes, free.", "We’ll send the call link to"],
       got.contact,
     );
   };
 
   // Only when booking here is not possible: the same answers, ready in an email.
+  const letter = (id) =>
+    p.mail(
+      "Book my free 20-min Fit Call" + (id ? ` (${id})` : ""),
+      "Hi Food Lab, I'd like to book a free 20-minute Fit Call.\n\n" +
+        line("The part that never quite works", got.stuck) +
+        line("What I've tried before", got.tried) +
+        line("Day and time", got.time && `${got.date}, ${got.time} IST`) +
+        line("Name", got.name) +
+        line("Reach me at", got.contact) +
+        line("Booking", id),
+    );
   const sorry = async (t, retry) => {
     await p.say(t);
-    p.box.append(
-      p.mail(
-        "Book my free 20-min Fit Call",
-        "Hi Food Lab, I'd like to book a free 20-minute Fit Call.\n\n" +
-          line("The part that never quite works", got.stuck) +
-          line("What I've tried before", got.tried) +
-          line("Day and time", got.time && `${got.date}, ${got.time} IST`) +
-          line("Name", got.name) +
-          line("Reach me at", got.contact),
-      ),
-    );
+    p.box.append(letter());
     if (!retry) return p.over();
     step = "retry";
     p.offer([["", "Try again"]], "");
@@ -117,6 +137,10 @@ export const chat = (still) => {
       return send();
     }
     p.put(label.trim(), "you");
+    if (s == "review") {
+      p.box.querySelector(".do")?.remove();
+      return ask("day");
+    }
     if (s == "stuck") got.stuck = value;
     if (s == "tried") got.tried = value;
     if (s == "day") got.date = value;
@@ -127,8 +151,8 @@ export const chat = (still) => {
       if (!isEmail(value) && !isNumber(value)) return again();
       got.contact = value;
     }
-    // After a time was taken by someone else, the name and number are already here.
-    if (s == "contact" || (s == "time" && got.contact)) return send();
+    // After a change of time, the name and number are already here.
+    if (s == "contact" || (s == "time" && got.contact)) return review();
     ask({ stuck: "tried", tried: "day", day: "time", time: "name", name: "contact" }[s]);
   };
 

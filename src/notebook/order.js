@@ -20,7 +20,7 @@ export const order = (still) => {
     step = "";
     p.offer([], s == "name" || s == "contact" ? " " : ""); // the keyboard stays up between things to write
     if (s == "qty") {
-      await p.say("Hi. Every bar is made fresh for the day you pick.");
+      if (!shop) await p.say("Hi. Every bar is made fresh for the day you pick.");
       if (!shop) shop = await p.during(asked);
       if (!shop || !shop.packs) return sorry("The order book isn’t opening just now.");
       await p.say("How many would you like?");
@@ -45,6 +45,19 @@ export const order = (still) => {
       step = s;
       p.offer([], "number or email", { fill: "tel", focus: true });
     }
+  };
+  // Everything read back, and one tap to send it.
+  const review = async () => {
+    step = "";
+    p.offer([], "");
+    const free = got.qty >= shop.freeQty ? ", delivered free" : "";
+    await p.say(`${got.qty} bars for ${day()}, ${rupees(pack(got.qty).amount)}${free}. All good?`);
+    p.press("Send my order", () => {
+      p.put("Send my order", "you");
+      send();
+    });
+    step = "review";
+    p.offer([["again", "start again"]], "", { hint: "tap to send" });
   };
   const counts = (list) => p.offer(list.map((x) => [String(x.qty), `${x.qty} for ${rupees(x.amount)}`]), "or another number");
   const dates = () =>
@@ -103,7 +116,10 @@ export const order = (still) => {
     p.offer([], "");
     const { qty, date, address, name, contact } = got;
     const r = await p.during(post("order", { qty, date, address, name, contact }));
-    if (r.ok) return thanks(r);
+    if (r.ok) {
+      window.gtag && window.gtag("event", "protein11_ordered", { location: "order_chat", quantity: got.qty });
+      return r.told ? thanks(r) : p.carry(letter(r.id), () => thanks(r));
+    }
     if (r.why == "day" && r.days) {
       shop.days = r.days;
       return again("date", "That day just closed, sorry. These are open.", dates);
@@ -135,17 +151,10 @@ export const order = (still) => {
         line("Order", id),
     );
   const thanks = (r) => {
-    window.gtag && window.gtag("event", "protein11_ordered", { location: "order_chat", quantity: got.qty });
     const total = r.free
       ? `${rupees(r.amount)}, delivered free.`
       : `${rupees(r.amount)}. Delivery is free ${shop.zoneText}; any further, we’ll tell you the cost first.`;
-    // r.told: the order has reached the inbox by itself. If it could not, the customer's own email carries it.
-    p.thanks(
-      got.name,
-      [`${got.qty} bars`, day()],
-      r.told ? [total, "We’ll confirm, with how to pay, at"] : [total, "One last tap, so it reaches our inbox:"],
-      r.told ? got.contact : letter(r.id),
-    );
+    p.thanks(got.name, [`${got.qty} bars`, day()], [total, "We’ll confirm, with how to pay, at"], got.contact);
   };
   // Only when ordering here is not possible: the same answers, ready in an email.
   const sorry = async (t, retry) => {
@@ -166,6 +175,11 @@ export const order = (still) => {
       return send();
     }
     p.put(label.trim(), "you");
+    if (s == "review") {
+      p.box.querySelector(".do")?.remove();
+      for (const k in got) delete got[k];
+      return ask("qty");
+    }
     if (s == "qty" && !count(value)) return;
     if (s == "date") got.date = value;
     if (s == "address" && !place(value)) return;
@@ -175,7 +189,7 @@ export const order = (still) => {
       got.contact = value;
     }
     // Sent back for one answer only: everything else is already here.
-    if (got.contact) return send();
+    if (got.contact) return review();
     ask({ qty: "date", date: "address", address: "name", name: "contact" }[s]);
   };
 

@@ -94,6 +94,28 @@ export const phone = (tel, still, { link, hash, begin, reply }) => {
     a.href = `mailto:${MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     return a;
   };
+  // One clear thing to press, under the last message.
+  const press = (t, then) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "do";
+    b.textContent = t;
+    b.onclick = () => {
+      b.remove();
+      then();
+    };
+    box.append(b);
+    box.scrollTop = box.scrollHeight;
+    b.focus({ preventScroll: true });
+  };
+  // The bot has it but could not email it: the visitor's own email carries it, then the thank you.
+  const carry = async (a, then) => {
+    await say("Almost there. One tap to email it to us.");
+    a.onclick = () => setTimeout(then, 600);
+    box.append(a);
+    box.scrollTop = box.scrollHeight;
+    a.focus({ preventScroll: true });
+  };
   const over = () => tel.classList.add("over");
   // Thank you, what was agreed circled in red, and where the answer will go.
   const thanks = (name, [first, second], lines, end) => {
@@ -112,7 +134,7 @@ export const phone = (tel, still, { link, hash, begin, reply }) => {
       "beforeend",
       '<svg viewBox="0 0 260 84" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M36 15C96 -1 236 -4 254 32C268 72 150 85 74 80C2 76 -10 36 30 16C84 -6 178 -3 226 7"/></svg>',
     );
-    t.append(h, w, ...lines.map((x) => el("p", "", x)), typeof end == "string" ? el("p", "to", end.replace("@", "\u200b@")) : end);
+    t.append(h, w, ...lines.map((x) => el("p", "", x)), el("p", "to", end.replace("@", "\u200b@")));
     box.replaceChildren(t);
     over();
     h.focus({ preventScroll: true });
@@ -161,5 +183,5 @@ export const phone = (tel, still, { link, hash, begin, reply }) => {
   tel.addEventListener("click", (e) => {
     if (e.target == tel) tel.close();
   });
-  return { put, say, offer, during, fine, mail, over, thanks, box };
+  return { put, say, offer, during, fine, mail, press, carry, over, thanks, box };
 };

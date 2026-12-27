@@ -8,12 +8,50 @@
     display: flex;
     order: 3;
     width: 100%;
-    margin: 0;
-    gap: 26px;
-    font-size: 17px;
+    margin: 14px 0 0;
+    gap: 10px;
   }
   header nav a:nth-child(-n + 2) {
     display: none;
+  }
+  /* two small plates in the same polished steel as the buttons */
+  header nav a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 2px clamp(10px, 3.8vw, 16px) 0;
+    border: 1.5px solid #0000;
+    border-radius: 7px;
+    font: 400 clamp(16px, 4.9vw, 20px)/1 "IM Fell Double Pica", "EB Garamond", Georgia, serif;
+    letter-spacing: -0.01em;
+    background:
+      linear-gradient(#fff, #edf4fb) padding-box,
+      linear-gradient(125deg, #fff, #90a4b6 16%, #f7fbfe 30%, #72889b 47%, #fff 60%, #a7b8c6 74%, #5f7689 88%, #e8eff5)
+        border-box;
+    box-shadow:
+      0 1px 2px #2f557833,
+      0 8px 14px -7px #3f7fb866;
+  }
+  header nav a:active {
+    translate: 0 1px;
+    box-shadow: 0 1px 2px #2f557833;
+  }
+}
+@media (max-width: 520px) {
+  header nav a {
+    flex: 1 1 auto;
+  }
+}
+@media (max-width: 350px) {
+  header .w {
+    column-gap: 12px;
+  }
+  header img {
+    width: 122px;
+  }
+  header .fit {
+    font-size: 16px;
   }
 }
 @media (min-width: 821px) and (max-width: 1200px) {
