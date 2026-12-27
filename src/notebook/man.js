@@ -116,11 +116,12 @@ export const cast = (says, fit, still) => {
   const come = (L, pop) => {
     const id = ++L.id,
       r = L.e.getBoundingClientRect(),
-      right = !pop && L.k != "hero" && L.m != "mill" && r.left + r.width / 2 > innerWidth / 2;
+      right = !pop && L.k != "hero" && !L.e.classList.contains("mill") && r.left + r.width / 2 > innerWidth / 2;
     L.b.getAnimations().forEach((a) => a.cancel());
     L.e.classList.toggle("flip", right);
     L.e.classList.add("here");
-    if (still) return land(L);
+    // on the treadmill he is already running
+    if (still || L.e.classList.contains("mill")) return land(L);
     const a = pop
       ? L.b.animate(
           [

@@ -2,9 +2,11 @@
 // the kitchen box, the treadmill and the wrapper, and the sheet of paper that gives under a finger.
 import { trackCallsToAction } from "../lib/analytics";
 import { chat } from "../notebook/chat";
+import { order } from "../notebook/order";
 import { inkHeadings, metals, reveal } from "../notebook/ink";
 import { cast, mini } from "../notebook/man";
 import { paper } from "../notebook/paper";
+import { lunch } from "./lunch";
 
 {
   const $ = (i) => document.getElementById(i);
@@ -262,8 +264,6 @@ import { paper } from "../notebook/paper";
     rice: '<g transform="translate(50 34) rotate(-34)"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" transform="translate(1.4 2.2)" fill="#4a7396" opacity=".18"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="#fff"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="url(#vol)" opacity=".5"/><g class="ln"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" style="stroke-width:1.8"/></g></g><g transform="translate(28 44) rotate(26)"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" transform="translate(1.4 2.2)" fill="#4a7396" opacity=".18"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="#fff"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="url(#vol)" opacity=".5"/><g class="ln"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" style="stroke-width:1.8"/></g></g><g transform="translate(72 42) rotate(12)"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" transform="translate(1.4 2.2)" fill="#4a7396" opacity=".18"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="#fff"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="url(#vol)" opacity=".5"/><g class="ln"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" style="stroke-width:1.8"/></g></g><g transform="translate(50 54) rotate(-10)"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" transform="translate(1.4 2.2)" fill="#4a7396" opacity=".18"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="#fff"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="url(#vol)" opacity=".5"/><g class="ln"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" style="stroke-width:1.8"/></g></g><g transform="translate(18 62) rotate(-38)"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" transform="translate(1.4 2.2)" fill="#4a7396" opacity=".18"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="#fff"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="url(#vol)" opacity=".5"/><g class="ln"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" style="stroke-width:1.8"/></g></g><g transform="translate(35 66) rotate(16)"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" transform="translate(1.4 2.2)" fill="#4a7396" opacity=".18"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="#fff"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="url(#vol)" opacity=".5"/><g class="ln"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" style="stroke-width:1.8"/></g></g><g transform="translate(66 63) rotate(-28)"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" transform="translate(1.4 2.2)" fill="#4a7396" opacity=".18"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="#fff"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="url(#vol)" opacity=".5"/><g class="ln"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" style="stroke-width:1.8"/></g></g><g transform="translate(86 62) rotate(34)"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" transform="translate(1.4 2.2)" fill="#4a7396" opacity=".18"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="#fff"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="url(#vol)" opacity=".5"/><g class="ln"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" style="stroke-width:1.8"/></g></g><g transform="translate(52 76) rotate(22)"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" transform="translate(1.4 2.2)" fill="#4a7396" opacity=".18"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="#fff"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="url(#vol)" opacity=".5"/><g class="ln"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" style="stroke-width:1.8"/></g></g><g transform="translate(28 84) rotate(-12)"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" transform="translate(1.4 2.2)" fill="#4a7396" opacity=".18"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="#fff"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="url(#vol)" opacity=".5"/><g class="ln"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" style="stroke-width:1.8"/></g></g><g transform="translate(74 82) rotate(-6)"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" transform="translate(1.4 2.2)" fill="#4a7396" opacity=".18"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="#fff"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="url(#vol)" opacity=".5"/><g class="ln"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" style="stroke-width:1.8"/></g></g><g transform="translate(50 93) rotate(-20)"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" transform="translate(1.4 2.2)" fill="#4a7396" opacity=".18"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="#fff"/><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" fill="url(#vol)" opacity=".5"/><g class="ln"><path d="M-11.5 0.4C-9.2 -4.9 6.3 -5.3 11.5 -0.4C8 4.7 -8 4.9 -11.5 0.4Z" style="stroke-width:1.8"/></g></g>',
     lime: '<path d="M42 33C46 17 68 10 82 19C86 21 90 21 94 24C95 28 92 31 92 35C93 53 76 64 60 60C46 56 39 46 42 33Z" fill="#fff"/><path class="pt" d="M42 33C46 17 68 10 82 19C86 21 90 21 94 24C95 28 92 31 92 35C93 53 76 64 60 60C46 56 39 46 42 33Z" fill="#5f9226"/><path d="M42 33C46 17 68 10 82 19C86 21 90 21 94 24C95 28 92 31 92 35C93 53 76 64 60 60C46 56 39 46 42 33Z" fill="url(#vol)"/><path class="hi" d="M51 32C54 25 60 21 67 20"/><path d="M66 14C60 3 46 1 36 6C42 16 54 20 66 14Z" fill="#fff"/><path class="pt" d="M66 14C60 3 46 1 36 6C42 16 54 20 66 14Z" fill="#3f7d2c"/><g class="ln"><path d="M42 33C46 17 68 10 82 19C86 21 90 21 94 24C95 28 92 31 92 35C93 53 76 64 60 60C46 56 39 46 42 33Z"/><path d="M66 14C60 3 46 1 36 6C42 16 54 20 66 14ZM66 14C56 12 47 9 41 7"/><path d="M80 44h.1M74 51h.1M84 36h.1M70 43h.1" style="stroke-width:2.4"/></g><circle cx="37" cy="61" r="26" fill="#fff"/><path class="pt" fill-rule="evenodd" d="M37 35a26 26 0 1 0 .1 0ZM37 38.5a22.5 22.5 0 1 1 -.1 0Z" fill="#5f9226"/><path class="pt" d="M40.2 62.5L56.9 65.9Q57.7 70.9 52.8 74.1ZM38.2 64.4L47.6 78.5Q44.6 82.6 38.9 81.4ZM35.5 64.2L32.1 80.9Q27.1 81.7 23.9 76.8ZM33.6 62.2L19.5 71.6Q15.4 68.6 16.6 62.9ZM33.8 59.5L17.1 56.1Q16.3 51.1 21.2 47.9ZM35.8 57.6L26.4 43.5Q29.4 39.4 35.1 40.6ZM38.5 57.8L41.9 41.1Q46.9 40.3 50.1 45.2ZM40.4 59.8L54.5 50.4Q58.6 53.4 57.4 59.1Z" fill="#b4d04e"/><g class="ln"><circle cx="37" cy="61" r="26"/><path d="M40.2 62.5L56.9 65.9Q57.7 70.9 52.8 74.1ZM38.2 64.4L47.6 78.5Q44.6 82.6 38.9 81.4ZM35.5 64.2L32.1 80.9Q27.1 81.7 23.9 76.8ZM33.6 62.2L19.5 71.6Q15.4 68.6 16.6 62.9ZM33.8 59.5L17.1 56.1Q16.3 51.1 21.2 47.9ZM35.8 57.6L26.4 43.5Q29.4 39.4 35.1 40.6ZM38.5 57.8L41.9 41.1Q46.9 40.3 50.1 45.2ZM40.4 59.8L54.5 50.4Q58.6 53.4 57.4 59.1Z" style="stroke-width:1.5"/></g>',
     chai: '<ellipse cx="50" cy="88" rx="42" ry="8" fill="url(#cst)"/><path d="M17 42H75C75 66 66 80 46 80S17 66 17 42Z" fill="#fff"/><path class="pt" d="M22 43C34 48 58 48 70 43C58 38 34 38 22 43Z" fill="#a4521f"/><path d="M17 42H75C75 66 66 80 46 80S17 66 17 42Z" fill="url(#vol)"/><g class="ln"><path d="M17 42C28 34 64 34 75 42C75 66 66 80 46 80S17 66 17 42ZM17 42C28 50 64 50 75 42"/><path d="M74 48C88 44 92 62 69 66"/><path d="M8 84C24 94 68 94 84 84"/><path d="M33 45C31 54 34 58 32 63" style="stroke-width:1.6"/><path d="M38 28c-5-5 4-8 0-14M52 27c5-5-4-8 0-14"/></g><path d="M26 62L38 64L36 76L24 74Z" fill="#fff"/><path class="pt" d="M26 62L38 64L36 76L24 74Z" fill="#c23a26"/><g class="ln"><path d="M26 62L38 64L36 76L24 74Z" style="stroke-width:1.8"/></g>',
-    sprout:
-      '<g transform="translate(50 52) rotate(-8)"><ellipse cx="1.6" cy="3.8" rx="11" ry="8" fill="#4a7396" opacity=".16"/><ellipse rx="10.5" ry="8.4" fill="#fff"/><ellipse class="pt" rx="10.5" ry="8.4" fill="#ee7b3c"/><ellipse rx="10.5" ry="8.4" fill="url(#vol)" opacity=".7"/><path class="hi" d="M-5.2 -2.5Q-3.1 -5 0.5 -5.2" style="stroke-width:1.6"/><g class="ln"><ellipse rx="10.5" ry="8.4" style="stroke-width:1.8"/></g></g><g transform="translate(29 44) rotate(20)"><ellipse cx="1.6" cy="3.3" rx="8.8" ry="6.9" fill="#4a7396" opacity=".16"/><ellipse rx="8.4" ry="7.2" fill="#fff"/><ellipse class="pt" rx="8.4" ry="7.2" fill="#f08d4a"/><ellipse rx="8.4" ry="7.2" fill="url(#vol)" opacity=".7"/><path class="hi" d="M-4.2 -2.2Q-2.5 -4.3 0.4 -4.5" style="stroke-width:1.6"/><g class="ln"><ellipse rx="8.4" ry="7.2" style="stroke-width:1.8"/></g></g><g transform="translate(69 41) rotate(-22)"><ellipse cx="1.6" cy="3" rx="9" ry="6.4" fill="#4a7396" opacity=".16"/><ellipse rx="8.6" ry="6.7" fill="#fff"/><ellipse class="pt" rx="8.6" ry="6.7" fill="#e56a30"/><ellipse rx="8.6" ry="6.7" fill="url(#vol)" opacity=".7"/><path class="hi" d="M-4.3 -2Q-2.6 -4 0.4 -4.2" style="stroke-width:1.6"/><g class="ln"><ellipse rx="8.6" ry="6.7" style="stroke-width:1.8"/></g></g><g transform="translate(37 67) rotate(8)"><ellipse cx="1.6" cy="3.2" rx="9.2" ry="6.9" fill="#4a7396" opacity=".16"/><ellipse rx="8.8" ry="7.2" fill="#fff"/><ellipse class="pt" rx="8.8" ry="7.2" fill="#ee7b3c"/><ellipse rx="8.8" ry="7.2" fill="url(#vol)" opacity=".7"/><path class="hi" d="M-4.4 -2.2Q-2.6 -4.3 0.4 -4.5" style="stroke-width:1.6"/><g class="ln"><ellipse rx="8.8" ry="7.2" style="stroke-width:1.8"/></g></g><g transform="translate(63 69) rotate(-12)"><ellipse cx="1.6" cy="3.4" rx="9.5" ry="7.2" fill="#4a7396" opacity=".16"/><ellipse rx="9" ry="7.6" fill="#fff"/><ellipse class="pt" rx="9" ry="7.6" fill="#f08d4a"/><ellipse rx="9" ry="7.6" fill="url(#vol)" opacity=".7"/><path class="hi" d="M-4.5 -2.3Q-2.7 -4.5 0.5 -4.7" style="stroke-width:1.6"/><g class="ln"><ellipse rx="9" ry="7.6" style="stroke-width:1.8"/></g></g><g transform="translate(83 58) rotate(30)"><ellipse cx="1.6" cy="2.9" rx="8.4" ry="6.1" fill="#4a7396" opacity=".16"/><ellipse rx="8" ry="6.4" fill="#fff"/><ellipse class="pt" rx="8" ry="6.4" fill="#e56a30"/><ellipse rx="8" ry="6.4" fill="url(#vol)" opacity=".7"/><path class="hi" d="M-4 -1.9Q-2.4 -3.8 0.4 -4" style="stroke-width:1.6"/><g class="ln"><ellipse rx="8" ry="6.4" style="stroke-width:1.8"/></g></g><g transform="translate(16 60) rotate(-26)"><ellipse cx="1.6" cy="2.9" rx="8.2" ry="6.2" fill="#4a7396" opacity=".16"/><ellipse rx="7.8" ry="6.6" fill="#fff"/><ellipse class="pt" rx="7.8" ry="6.6" fill="#ee7b3c"/><ellipse rx="7.8" ry="6.6" fill="url(#vol)" opacity=".7"/><path class="hi" d="M-3.9 -2Q-2.3 -3.9 0.4 -4.1" style="stroke-width:1.6"/><g class="ln"><ellipse rx="7.8" ry="6.6" style="stroke-width:1.8"/></g></g><g transform="translate(50 84) rotate(4)"><ellipse cx="1.6" cy="3" rx="8.6" ry="6.4" fill="#4a7396" opacity=".16"/><ellipse rx="8.2" ry="6.7" fill="#fff"/><ellipse class="pt" rx="8.2" ry="6.7" fill="#e56a30"/><ellipse rx="8.2" ry="6.7" fill="url(#vol)" opacity=".7"/><path class="hi" d="M-4.1 -2Q-2.5 -4 0.4 -4.2" style="stroke-width:1.6"/><g class="ln"><ellipse rx="8.2" ry="6.7" style="stroke-width:1.8"/></g></g><g transform="translate(24 81) rotate(-14)"><ellipse cx="1.6" cy="2.7" rx="8" ry="5.6" fill="#4a7396" opacity=".16"/><ellipse rx="7.6" ry="5.9" fill="#fff"/><ellipse class="pt" rx="7.6" ry="5.9" fill="#ee7b3c"/><ellipse rx="7.6" ry="5.9" fill="url(#vol)" opacity=".7"/><path class="hi" d="M-3.8 -1.8Q-2.3 -3.6 0.4 -3.7" style="stroke-width:1.6"/><g class="ln"><ellipse rx="7.6" ry="5.9" style="stroke-width:1.8"/></g></g><g transform="translate(77 81) rotate(18)"><ellipse cx="1.6" cy="3" rx="8.2" ry="6.4" fill="#4a7396" opacity=".16"/><ellipse rx="7.8" ry="6.7" fill="#fff"/><ellipse class="pt" rx="7.8" ry="6.7" fill="#f08d4a"/><ellipse rx="7.8" ry="6.7" fill="url(#vol)" opacity=".7"/><path class="hi" d="M-3.9 -2Q-2.3 -4 0.4 -4.2" style="stroke-width:1.6"/><g class="ln"><ellipse rx="7.8" ry="6.7" style="stroke-width:1.8"/></g></g><g transform="translate(90 38) rotate(-8)"><ellipse cx="1.6" cy="2.4" rx="6.9" ry="5" fill="#4a7396" opacity=".16"/><ellipse rx="6.6" ry="5.3" fill="#fff"/><ellipse class="pt" rx="6.6" ry="5.3" fill="#e56a30"/><ellipse rx="6.6" ry="5.3" fill="url(#vol)" opacity=".7"/><path class="hi" d="M-3.3 -1.6Q-2 -3.2 0.3 -3.3" style="stroke-width:1.6"/><g class="ln"><ellipse rx="6.6" ry="5.3" style="stroke-width:1.8"/></g></g><g transform="translate(9 42) rotate(12)"><ellipse cx="1.6" cy="2.4" rx="6.7" ry="5" fill="#4a7396" opacity=".16"/><ellipse rx="6.4" ry="5.2" fill="#fff"/><ellipse class="pt" rx="6.4" ry="5.2" fill="#ee7b3c"/><ellipse rx="6.4" ry="5.2" fill="url(#vol)" opacity=".7"/><path class="hi" d="M-3.2 -1.6Q-1.9 -3.1 0.3 -3.3" style="stroke-width:1.6"/><g class="ln"><ellipse rx="6.4" ry="5.2" style="stroke-width:1.8"/></g></g><path d="M50 15C39 4 25 6 19 14C29 22 42 23 50 15ZM50 15C57 2 71 0 80 7C72 18 60 21 50 15Z" fill="#fff"/><path class="pt" d="M50 15C39 4 25 6 19 14C29 22 42 23 50 15ZM50 15C57 2 71 0 80 7C72 18 60 21 50 15Z" fill="#4f9a3a"/><path d="M50 48C55 38 46 28 50 15" fill="none" stroke="#fff" stroke-width="6"/><g class="ln"><path d="M50 48C55 38 46 28 50 15" style="stroke-width:2.4"/><path d="M50 15C39 4 25 6 19 14C29 22 42 23 50 15ZM50 15C57 2 71 0 80 7C72 18 60 21 50 15Z" style="stroke-width:2.2"/><path d="M50 15C42 13 34 13 27 14M50 15C58 10 66 8 73 8" style="stroke-width:1.2"/></g>',
   };
   const ph = (k) => `<svg class="o ph" viewBox="0 0 100 100" aria-hidden="true">${SP[k]}</svg>`;
   const FLAT = { lime: 1, jalebi: 1, biscuit: 1, wheat: 1 };
@@ -1115,28 +1115,15 @@ import { paper } from "../notebook/paper";
     lay();
   };
 
-  const boxed = document.createElement("div");
-  boxed.className = "boxed";
-  $("bar").before(boxed);
-  boxed.append($("bar"));
-  const tight = matchMedia("(max-width:820px),(max-aspect-ratio:11/10)"),
-    seat = () =>
-      (tight.matches ? document.querySelector(".ttl") : boxed).append(document.querySelector(".lad[data-k=p11]"));
-  seat();
-  tight.addEventListener("change", seat);
   const SAYS = {
     "macro:sad": "Day four. I miss ghee.",
     "macro:dance": "Rajma! On a Tuesday!",
     "days:late": "Traffic.",
     "con:shrug": "Is this where you take my rice?",
     "con:relief": "The rice stays!",
-    "p11:peek": "What are you hiding?",
-    "p11:wow": "Oh. Food.",
-    "p11:stand": "I know all these words.",
     "p11:eat": "Quality check.",
     "end:proud": "For me?",
     "hero:relief": "Deal.",
-    "hero:guilty": "And my tea?",
   };
   const FIT = { hero: 0, macro: 0.08, days: 0.15, egg: 0.22, con: 0.3, p11: 0.3, end: 1 };
   const crew = cast(SAYS, FIT, still),
@@ -1180,209 +1167,21 @@ import { paper } from "../notebook/paper";
   };
   tick();
   setInterval(tick, 1000);
-  // 1. One short story, told by itself: his dal, and the company it keeps.
-  const phone = matchMedia("(max-width:820px)");
-  // object: desktop x,y then phone x,y (percent of the drawing)
-  const T = { dal: [67, 27, 54, 47], rice: [36, 27, 18, 17], lime: [97, 27, 84, 17], chai: [67, 76, 64, 82] };
-  // tie: from, desktop bend, phone bend, short note, where it sits (desktop, phone), does it get in the way?
-  const TIE = [
-    ["rice", -0.16, -0.2, "rice completes<br>its protein"],
-    ["lime", 0.16, 0.2, "lime unlocks<br>its iron"],
-    ["chai", 0, 0, "tea can wait<br>an hour", 0, 1],
-  ];
-  $("web").innerHTML =
-    '<svg class="ties"></svg>' +
-    Object.entries(T)
-      .map(
-        ([k, p]) =>
-          `<div class="thing ${k == "dal" ? "big" : ""}" data-k="${k}" style="--x:${p[0]}%;--y:${p[1]}%;--mx:${p[2]}%;--my:${p[3]}%">${ph(k)}${k == "dal" ? ph("sprout") : ""}</div>`,
-      )
-      .join("") +
-    TIE.map(
-      (t) =>
-        `<p class="pen note ${t[4] ? "bad" : ""}" data-k="${t[0]}" style="--x:${T[t[0]][0]}%;--y:${T[t[0]][1]}%;--mx:${T[t[0]][2]}%;--my:${T[t[0]][3]}%">${t[3]}</p>`,
-    ).join("");
-  const ties = $("web").firstChild;
-  let step = 0;
-  // an arrow lets it in; a bar keeps it out
-  const tie = () => {
-    const w = $("web").clientWidth,
-      h = $("web").clientHeight,
-      m = phone.matches,
-      o = m ? 2 : 0,
-      z = $("web").querySelector(".big").offsetWidth,
-      r = z * (m ? 0.4 : 0.42),
-      R = z * 0.5,
-      P = (k) => [(T[k][o] * w) / 100, (T[k][o + 1] * h) / 100];
-    ties.innerHTML = TIE.map((t, i) => {
-      const [x, y] = P(t[0]),
-        [X, Y] = P("dal"),
-        q = t[m ? 2 : 1],
-        dx = X - x,
-        dy = Y - y,
-        cx = (x + X) / 2 - dy * q,
-        cy = (y + Y) / 2 + dx * q,
-        A = Math.hypot(cx - x, cy - y),
-        B = Math.hypot(cx - X, cy - Y),
-        s = [x + ((cx - x) / A) * r, y + ((cy - y) / A) * r],
-        u = (X - cx) / B,
-        v = (Y - cy) / B,
-        e = [X - u * R, Y - v * R],
-        c = t[4] ? "no" : "",
-        hd = t[4]
-          ? `M${e[0] - v * 12} ${e[1] + u * 12}L${e[0] + v * 12} ${e[1] - u * 12}`
-          : `M${e[0] - u * 12 - v * 7} ${e[1] - v * 12 + u * 7}L${e}L${e[0] - u * 12 + v * 7} ${e[1] - v * 12 - u * 7}`;
-      if (t[5]) {
-        const mx = (s[0] + e[0]) / 2,
-          my = (s[1] + e[1]) / 2,
-          k = m ? 14 : 19;
-        return `<g data-k="${t[0]}" class="wt ${step > i + 1 ? "on" : ""}"><path d="M${s}L${e}"/><g class="ck" transform="translate(${mx} ${my})"><circle r="${k}"/><line x2="${k * 0.42}" y2="${k * 0.2}"/><svg x="${-k}" y="${-k}" width="${2 * k}" height="${2 * k}" viewBox="0 0 40 40"><line class="m" x1="20" y1="20" x2="20" y2="6" style="transform-origin:20px 20px"/></svg></g></g>`;
-      }
-      return `<g data-k="${t[0]}" class="${step > i + 1 ? "on" : ""}"><path class="${c}" pathLength="1" d="M${s}Q${cx} ${cy} ${e}"/><path class="hd ${c}" pathLength="1" d="${hd}"/></g>`;
-    }).join("");
-  };
-  new ResizeObserver(tie).observe($("web"));
-  const TELL = [
-    ["I eat well. I walk, sometimes. So why no results?", 0],
-    ["", 2300, "dal"],
-    ["", 3300, "rice"],
-    ["", 3300, "lime"],
-    ["", 4300, "chai"],
-    ["Same lentils, doing more.", 0],
-  ];
-  const morph = () => {
-    const a = $("man").getBoundingClientRect(),
-      b = lads.hero.e.getBoundingClientRect();
-    $("man").style.setProperty("--dx", b.left + b.width / 2 - a.left - a.width * 0.5 + "px");
-    $("man").style.setProperty("--dy", b.top + b.height * 0.5 - a.top - a.height * 0.6 + "px");
-  };
-  let clock, touch, nudge;
-  const begin = () => {
-    if (step || $("start").classList.contains("free")) return;
-    clearTimeout(nudge);
-    const f = $("start").querySelector(".bw"),
-      a = f.getBoundingClientRect(),
-      g = $("web").querySelector(".thing[data-k=dal]"),
-      h = $("web").getBoundingClientRect(),
-      z = g.offsetWidth,
-      x = g.offsetLeft,
-      y = g.offsetTop,
-      b = f.cloneNode(true);
-    $("start").classList.add("free");
-    b.className = "flyb";
-    b.style.cssText = `left:${x}px;top:${y}px;width:${z}px`;
-    $("web").append(b);
-    g.classList.add("hold");
-    tell(1);
-    b.animate(
-      [
-        {
-          transform: `translate(${a.left + a.width / 2 - h.left - x - z / 2}px,${a.top + a.width / 2 - h.top - y - z / 2}px) scale(${a.width / z})`,
-        },
-        { transform: "none" },
-      ],
-      { duration: 1050, easing: "cubic-bezier(.5,0,.2,1)" },
-    ).onfinish = () => {
-      g.classList.remove("hold");
-      g.style.transition = "none";
-      void g.offsetWidth;
-      g.style.transition = "";
-      b.remove();
-    };
-  };
-  $("start").querySelector(".bw").innerHTML = ph("dal");
-  const meet = (k, c = "met") => $("web").querySelector(`.thing[data-k=${k}]`).classList.add(c);
-  const tell = (i, quiet) => {
-    step = i;
-    const c = $("cap"),
-      t = TELL[i];
-    $("hero").classList.toggle("seen", i > 0);
-    $("hero").classList.toggle("told", i == 5);
-    $("web").classList.toggle("plated", i == 5);
-    clearTimeout(touch);
-    clearTimeout(nudge);
-    if (!i) {
-      $("start").classList.remove("free");
-      nudge = setTimeout(begin, 14000);
-    }
-    if (!i)
-      $("web")
-        .querySelectorAll(".on,.met")
-        .forEach((e) => e.classList.remove("on", "met", "dull"));
-    if (i > 1 && t[2])
-      touch = setTimeout(() => {
-        meet("dal");
-        meet(t[2]);
-      }, 1450);
-    if (t[2])
-      $("web")
-        .querySelectorAll(`[data-k=${t[2]}]`)
-        .forEach((e) => e.classList.add("on"));
-    if (quiet) c.textContent = t[0];
-    else if (c.textContent != t[0]) {
-      c.classList.add("out");
-      setTimeout(() => {
-        c.textContent = t[0];
-        c.classList.remove("out");
-      }, 380);
-    }
-    if (!i) {
-      crew.ready = false;
-      const L = lads.hero;
-      if (L.in || crew.whom == "hero") {
-        leave(L);
-        L.e.classList.remove("here");
-        L.b.getAnimations().forEach((a) => a.cancel());
-        L.first = undefined;
-        crew.whom = null;
-      }
-      mood("hero", "think", "");
-    } else if (i == 1) {
-      mood("hero", "think", "Just lentils.");
-      morph();
-      crew.ready = true;
-      setTimeout(where, 620);
-    } else if (i > 1)
-      setTimeout(
-        () => mood("hero", ["", "", "wow", "yum", "guilty", "relief"][i], i < 4 ? "" : undefined),
-        i == 5 ? 300 : i == 4 ? 200 : 1300,
-      );
-    if (t[1]) clock = setTimeout(() => tell(i + 1), t[1]);
-  };
-  if (still) {
-    ["dal", "rice", "lime", "chai"].forEach(
-      (k) =>
-        meet(k) ||
-        $("web")
-          .querySelectorAll(`[data-k=${k}]`)
-          .forEach((e) => e.classList.add("on")),
-    );
-    step = 5;
-    $("hero").classList.add("seen", "told");
-    $("cap").textContent = TELL[5][0];
-    $("again").remove();
-  } else {
-    $("start").onclick = $("man").onclick = begin;
-    new IntersectionObserver((a) => {
-      const e = a[a.length - 1];
-      if (!e.isIntersecting && $("start").dataset.up) begin();
-      if (e.isIntersecting) $("start").dataset.up = 1;
-    }).observe($("man").parentNode);
-    const see = new IntersectionObserver(
-      (a) => {
-        if (a[0].isIntersecting) {
-          see.disconnect();
-          tell(0, true);
-        }
-      },
-      { threshold: 0.55 },
-    );
-    see.observe($("man").parentNode);
-    $("again").onclick = () => {
-      clearTimeout(clock);
-      tell(0);
-    };
-  }
+  // 1. He asks where to begin, and his own lunch answers.
+  lunch({
+    art: {
+      rice: ph("rice"),
+      dal: ph("dal"),
+      lime: ph("lime"),
+      tea: ph("chai"),
+      coffee: ph("chai")
+        .replace("#a4521f", "#3b2113")
+        .replace(/<path d="M33 45C[^>]*>/, "")
+        .replace(/<path d="M26 62.*<\/g>/, ""),
+    },
+    crew,
+    still,
+  });
 
   // 2. The happiness macro: a grumpy week, until enjoyment turns up.
   const W = "Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday".split(",");
@@ -1514,10 +1313,10 @@ import { paper } from "../notebook/paper";
         e.classList.toggle("hop", j && fun);
         e.style.opacity = j ? 1 : "";
       };
-      fun && j ? soon(f, 650 - i * 170) : f();
+      fun && j ? soon(f, 420 - i * 120) : f();
     });
     mood("macro", j ? "dance" : "sad");
-    if (j && fun) soon(() => mood("macro", "yum", "Rajma! On a Tuesday!"), 9000);
+    if (j && fun) soon(() => mood("macro", "yum", "Rajma! On a Tuesday!"), 7000);
     food.forEach((e) => e.classList.toggle("met", j && !fun));
     if (!j || !fun) {
       days.forEach((e, i) => {
@@ -1535,13 +1334,31 @@ import { paper } from "../notebook/paper";
       x = B.left + B.width / 2,
       y = B.top + B.height / 2;
     ripple(x - S.left, y - S.top, Math.hypot(S.width, S.height) * 0.8, 2100);
-    // each day catches its food, thrown from the word
-    food.forEach((e, i) => {
-      const r = e.getBoundingClientRect(),
-        dx = x - r.left - 24,
-        dy = y - r.top - 24,
-        del = 420 + i * 210,
-        up = -Math.max(90, Math.abs(dy) * 0.35);
+    // each day catches its food, thrown from the word, as soon as that day is on the screen
+    toss();
+  };
+  let tossed = 0,
+    at7 = 0;
+  const toss = () => {
+    tossed = 0;
+    at7 = performance.now() + 260;
+    catchUp();
+  };
+  const catchUp = () => {
+    while (tossed < 7 && $("joy").getAttribute("aria-pressed") == "true") {
+      const i = tossed,
+        e = food[i],
+        r = e.getBoundingClientRect();
+      if (r.top > innerHeight - 24) return void soon(catchUp, 300);
+      tossed++;
+      const b = $("joy").getBoundingClientRect(),
+        now = performance.now(),
+        t = Math.max(now, at7),
+        del = t - now;
+      at7 = t + 150;
+      const dx = b.left + b.width / 2 - r.left - 24,
+        dy = Math.max(b.top + b.height / 2, -60) - r.top - 24,
+        up = -Math.max(70, Math.abs(dy) * 0.3);
       e.style.opacity = 1;
       e.animate(
         [
@@ -1556,7 +1373,7 @@ import { paper } from "../notebook/paper";
           { transform: "translate(0,-8px) scale(.95,1.08)", offset: 0.92 },
           { transform: "none", offset: 1 },
         ],
-        { duration: 1050, delay: del, fill: "backwards", easing: "cubic-bezier(.2,.6,.5,1)" },
+        { duration: 880, delay: del, fill: "backwards", easing: "cubic-bezier(.2,.6,.5,1)" },
       );
       soon(() => {
         line(i, true, true);
@@ -1564,8 +1381,8 @@ import { paper } from "../notebook/paper";
           food[i - 1].classList.add("met");
           e.classList.add("met");
         }
-      }, del + 840);
-    });
+      }, del + 700);
+    }
   };
   let met = false;
   $("joy").onclick = () => {
@@ -1579,10 +1396,10 @@ import { paper } from "../notebook/paper";
       (a) => {
         if (a[0].isIntersecting) {
           cheer.disconnect();
-          setTimeout(() => met || joy(true, true), 3400);
+          setTimeout(() => met || joy(true, true), 450);
         }
       },
-      { rootMargin: "0px 0px -35% 0px" },
+      { rootMargin: "0px 0px -12% 0px" },
     );
     cheer.observe($("joy"));
   }
@@ -1899,15 +1716,17 @@ import { paper } from "../notebook/paper";
     return x * x * (3 - 2 * x);
   };
   let cur = -2;
-  const A = 0.23,
-    pin = un.querySelector(".pin"),
+  // unwrapped by .28, one ingredient at a time until .9, then he has earned a bite
+  const FIRST = 0.27,
+    EACH = 0.057,
+    DONE = 0.93,
     L11 = lads.p11,
-    le = L11.e,
-    bar = $("bar");
+    le = L11.e;
   le.insertAdjacentHTML(
     "afterbegin",
     '<svg class="tm" viewBox="0 0 150 200" aria-hidden="true"><ellipse cx="76" cy="215" rx="104" ry="4" fill="#4a7396" opacity=".14"/><path class="ink" d="M-10 206V213M152 206V213" stroke-width="5"/><path class="ink" d="M158 198C163 170 165 140 168 104" style="stroke-width:6"/><path class="ink" d="M167 122C160 119 154 118 147 119" style="stroke-width:5"/><rect class="pa" x="-22" y="194.500" width="186" height="13" rx="6.500"/><path class="ink belt" d="M-13 201H156" stroke-dasharray="2 14" style="stroke-width:2.6"/><rect class="pa" x="146" y="79" width="50" height="25" rx="5" transform="rotate(-6 171 91)"/><text id="km" x="171" y="97" transform="rotate(-6 171 91)">0 km</text></svg>',
   );
+  le.classList.add("mill");
   const mill = le.querySelector(".tm"),
     belt = mill.querySelector(".belt"),
     km = $("km"),
@@ -1931,38 +1750,6 @@ import { paper } from "../notebook/paper";
       }
     });
   };
-  let P0 = null;
-  const place = () => {
-    const rel = (e) => {
-        let x = 0,
-          y = 0;
-        for (; e && e != pin; e = e.offsetParent) {
-          x += e.offsetLeft;
-          y += e.offsetTop;
-        }
-        return [x, y];
-      },
-      [lx, ly] = rel(le),
-      [bx, by] = rel(bar),
-      w = le.offsetWidth,
-      h = le.offsetHeight,
-      top = rel($("ll"))[1] + $("ll").offsetHeight,
-      room = pin.offsetHeight - top - 24;
-    const S = Math.min(
-        innerWidth < 821 ? Math.min(2.45, (innerWidth * 0.94) / ((w * 220) / 150)) : 1.95,
-        room / (h * 1.1),
-      ),
-      tx = pin.offsetWidth / 2 - (S * w * 87) / 150 - lx,
-      ty = top + Math.max(4, (room - S * h * 1.08) * 0.42) - ly;
-    P0 = {
-      S,
-      tx,
-      ty,
-      bx: lx + tx + (S * w * 170) / 150 - bx - bar.offsetWidth / 2,
-      by: ly + ty + (S * h * 69) / 200 - by - bar.offsetHeight / 2,
-      k: (S * w * 46) / 150 / (bar.offsetWidth * 1.08),
-    };
-  };
   /* one stride, 0 to 1: the thigh swings, the knee folds on the way back */
   const knee = (p) => {
     const K = [38, 92, 14, 4, 38],
@@ -1979,8 +1766,8 @@ import { paper } from "../notebook/paper";
   const gait = (now) => {
     const dt = Math.min(0.05, (now - lt) / 1000 || 0.016);
     lt = now;
-    const q = Math.min(1, at / A);
-    vel += (Math.min(1, Math.abs(at - was) / dt / 0.07) - vel) * (1 - Math.exp(-dt * 5));
+    const q = at;
+    vel += (Math.min(1, Math.abs(at - was) / dt / 0.2) - vel) * (1 - Math.exp(-dt * 5));
     was = at;
     const a = Math.min(1, 0.36 + 0.24 * q + 0.5 * vel),
       dp = dt * (0.85 + 0.35 * q + 1.1 * vel);
@@ -2002,7 +1789,7 @@ import { paper } from "../notebook/paper";
     V("--ha", -34 * vel);
     V("--ti", 46 * vel);
     const b = un.getBoundingClientRect();
-    if (at < A + 0.045 && b.top < innerHeight && b.bottom > 0) requestAnimationFrame(gait);
+    if (at < DONE && b.top < innerHeight && b.bottom > 0) requestAnimationFrame(gait);
     else goingOn = false;
   };
   const jog = () => {
@@ -2013,89 +1800,53 @@ import { paper } from "../notebook/paper";
     }
   };
   const draw = (x) => {
-    const q = still ? 1 : Math.min(1, x / A),
-      X = still ? 1 : Math.min(1, Math.max(0, (x - A - 0.004) / 0.036)),
-      H = still ? 1 : seg(x, A + 0.018, A + 0.062),
-      t = still ? 1 : x < A + 0.05 ? 0 : 0.1 + (0.9 * (x - A - 0.05)) / (1 - A - 0.05);
-    if (!P0) place();
-    dress(still ? 1 : 0.3 + 0.7 * Math.min(1, q / 0.86));
-    const kk = Math.round(Math.min(1, q / 0.86) * 11) + " km";
+    if (still) x = 1;
+    const run1 = x < DONE,
+      q = Math.min(1, x / 0.88);
+    dress(0.3 + 0.7 * q);
+    const kk = Math.round(q * 11) + " km";
     if (km.textContent != kk) km.textContent = kk;
-    const R = 1 - H,
-      on = X < 1,
-      ex = (pin.offsetWidth / 2 + P0.S * le.offsetWidth) * X * (0.35 + 0.65 * X);
-    le.style.transform = on
-      ? `translate(${(P0.tx + ex).toFixed(2)}px,${P0.ty.toFixed(2)}px) scale(${P0.S.toFixed(4)})`
-      : "";
-    le.style.setProperty("--S", on ? P0.S.toFixed(3) : 1);
-    mill.style.opacity = on ? 1 - seg(X, 0.35, 1) : 0;
-    mill.style.transform = ex ? `translateX(${(-ex / P0.S).toFixed(2)}px)` : "";
-    bar.style.transform = R
-      ? `translate(${(P0.bx * R).toFixed(2)}px,${(P0.by * R).toFixed(2)}px) scale(${Math.pow(P0.k, R).toFixed(4)})`
-      : "";
-    ls.forEach((e, i) => e.style.setProperty("--q", 0.16 + 0.84 * seg(q, 0.04 + i * 0.08, 0.24 + i * 0.08)));
-    const m = seg(t, 0.1, 0.27),
-      e = seg(t, 0.22, 0.42);
-    wm.style.transform = `translateY(${58 * m}%) rotate(${6 * m}deg)`;
-    wm.style.opacity = 1 - seg(t, 0.2, 0.29);
-    wl.style.transform = `translateX(${-24 * e}%) rotate(${-5 * e}deg)`;
-    wr.style.transform = `translateX(${24 * e}%) rotate(${5 * e}deg)`;
-    wl.style.opacity = wr.style.opacity = 1 - seg(t, 0.31, 0.41);
-    $("bar").style.setProperty("--io", seg(t, 0.13, 0.22));
-    $("bar").style.setProperty("--is", 0.7 + 0.3 * seg(t, 0.16, 0.42));
-    const a = 0.44,
-      d = 0.045;
+    ls.forEach((e, i) => e.style.setProperty("--q", 0.3 + 0.7 * seg(x, 0.01 + i * 0.02, 0.06 + i * 0.02)));
+    const m = seg(x, 0.03, 0.14),
+      e = seg(x, 0.1, 0.27);
+    wm.style.transform = `translateY(${36 * m}%) rotate(${6 * m}deg)`;
+    wm.style.opacity = 1 - seg(x, 0.09, 0.16);
+    wl.style.transform = `translateX(${-14 * e}%) rotate(${-5 * e}deg)`;
+    wr.style.transform = `translateX(${14 * e}%) rotate(${5 * e}deg)`;
+    wl.style.opacity = wr.style.opacity = 1 - seg(x, 0.17, 0.26);
+    $("bar").style.setProperty("--io", seg(x, 0.05, 0.12));
+    $("bar").style.setProperty("--is", 0.7 + 0.3 * seg(x, 0.07, 0.26));
     let k = -1;
     PT.forEach((_, i) => {
-      const q = seg(t, a + i * d, a + i * d + 0.03);
-      if (t > a + i * d + 0.01) k = i;
+      const q = seg(x, FIRST + i * EACH, FIRST + i * EACH + 0.035);
+      if (x > FIRST + i * EACH + 0.01) k = i;
       ns[i].style.setProperty("--q", q);
-      ps[i].style.setProperty("--q", 0.1 * H + 0.9 * q);
+      ps[i].style.setProperty("--q", 0.36 + 0.64 * q);
     });
-    if (t > a + PT.length * d + 0.02) k = PT.length;
-    const run1 = !still && X < 1;
-    if (run1) {
-      const w = q < 0.32 ? "Just a stroll." : q > 0.88 && X < 0.04 ? "This coat was tighter." : "";
-      if (L11.m != "mill" || said != w) {
-        said = w;
-        le.classList.add("mill");
-        le.classList.remove("flip");
-        if (L11.m != "mill" && crew.whom == "p11") {
-          ++L11.id;
-          L11.b.getAnimations().forEach((a) => a.cancel());
-          le.classList.add("here");
-          L11.in = true;
-        }
-        mood("p11", "mill", w);
-      }
-      man.classList.toggle("lean", L11.in && q > 0.88);
-    } else if (le.classList.contains("mill")) {
-      le.classList.remove("mill");
+    if (!run1) k = PT.length;
+    // he runs the whole time the bar is opening up
+    const w = x < 0.2 ? "Just a stroll." : x > 0.42 && x < 0.62 ? "I know all these words." : x > 0.8 ? "This coat was tighter." : "";
+    if (run1 && (L11.m != "mill" || said != w)) {
+      said = w;
+      mood("p11", "mill", w);
+    } else if (!run1 && L11.m != "eat") {
       said = "";
-      L11.m = "peek";
-      L11.say = SAYS["p11:peek"];
-      if (!still && crew.whom == "p11") {
-        L11.in = false;
-        L11.t = "";
-        L11.q.classList.remove("on");
-        come(L11);
-      }
+      mood("p11", "eat");
     }
-    const fl = run1 ? "mill" : t < 0.2 ? "peek" : t < a ? "wow" : k < PT.length ? "stand" : "eat";
-    if (fl != lads.p11.m) mood("p11", fl);
+    man.classList.toggle("lean", run1 && L11.in && x > 0.8);
     if (k != cur) {
       cur = k;
       $("bar").style.setProperty("--sat", k < 1 ? 0 : Math.min(1, k / 10));
       ns.forEach((n, i) => n.classList.toggle("now", i == k));
       $("now").innerHTML =
         k < 0
-          ? ""
+          ? "<b>What’s inside?</b>every single thing, by name"
           : k < PT.length
             ? `<b>${PT[k][0]}</b>${PT[k][1]}`
-            : "<b>11 parts, one job</b>none of them works alone";
+            : "<b>11 parts,<br>one job</b>none of them works alone";
     }
   };
-  // it follows the scroll, but never faster than a hand could unwrap it: about seven seconds end to end
+  // it follows the scroll, but never so fast that you miss a step: about five seconds end to end
   let at = 0,
     aim = 0,
     run = false,
@@ -2106,7 +1857,7 @@ import { paper } from "../notebook/paper";
     const g = aim - at,
       s =
         Math.sign(g) *
-        Math.min(Math.abs(g), dt * Math.min(at < A ? 0.085 : at < 0.52 ? 0.1 : 0.15, Math.abs(g) * 5 + 0.01));
+        Math.min(Math.abs(g), dt * Math.min(0.2, Math.abs(g) * 5 + 0.01));
     at += s;
     draw(at);
     if (Math.abs(aim - at) > 0.0005) requestAnimationFrame(chase);
@@ -2120,7 +1871,7 @@ import { paper } from "../notebook/paper";
       draw(1);
       return;
     }
-    if (r.top < innerHeight && r.bottom > 0 && at < A + 0.045) jog();
+    if (r.top < innerHeight && r.bottom > 0 && at < DONE) jog();
     if (!run) {
       run = true;
       last = performance.now();
@@ -2129,12 +1880,10 @@ import { paper } from "../notebook/paper";
   };
   addEventListener("scroll", roll, { passive: true });
   const again = () => {
-    place();
     draw(at);
     roll();
   };
   addEventListener("resize", again);
-  tight.addEventListener("change", again);
   draw(0);
   roll();
   document.fonts && document.fonts.ready.then(again);
@@ -2155,6 +1904,7 @@ import { paper } from "../notebook/paper";
     ).observe(b);
   });
   chat(still);
+  order(still);
 }
 paper(
   ".go,.do,.bar,.lid",

@@ -64,3 +64,6 @@ export const HUNG = {
   salt: thread("M0 0V10") + put(0, 30, 0.96, 0, salt),
   steady: thread("M0 0V4M0 0L-33 14M0 0L30 18") + put(0, 26, 0.95, 0, sprig) + put(-34, 32, 1.04, 6, husk) + put(28, 26, 0.95, -20, seed) + put(40, 32, 0.95, 14, seed) + put(31, 42, 0.95, 40, seed),
 };
+// one drawing on its own, with its own paint so it never depends on a closed scene
+export const lone = (k) =>
+  `<svg viewBox="-30 -32 60 64" aria-hidden="true"><defs>${PAINT}</defs>${{ drop, oat: sprig, almond, berry, pod }[k]}</svg>`.replace(/(id="|#)m(?=[A-Z])/g, `$1${k}-m`);

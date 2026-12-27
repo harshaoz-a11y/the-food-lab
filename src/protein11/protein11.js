@@ -1,8 +1,10 @@
 // The Protein 11 page. He drops in, strikes a pose, and three cards turn round him as you scroll.
 import { metals } from "../notebook/ink";
+import { order as sell } from "../notebook/order";
 import { paper } from "../notebook/paper";
 import { hero } from "./hero";
 import { barScene } from "./balance";
+import { lone } from "./morsels";
 import { clockScene, relayScene } from "./scenes";
 
 const still = matchMedia("(prefers-reduced-motion:reduce)").matches,
@@ -17,6 +19,7 @@ const still = matchMedia("(prefers-reduced-motion:reduce)").matches,
   tells = [...$("tells").children],
   ropes = [...document.querySelectorAll(".rope")];
 metals();
+document.querySelectorAll(".p-names > div").forEach((e) => e.insertAdjacentHTML("afterbegin", lone(e.dataset.m)));
 document
   .querySelector("#bead")
   .insertAdjacentHTML(
@@ -421,6 +424,7 @@ if (!still && matchMedia("(hover:hover) and (pointer:fine)").matches)
     },
     { passive: true },
   );
+sell(still);
 // a reader who tabs to the order button is taken to it
 order.addEventListener("focusin", () => {
   if (now.z < 1) leap(act.offsetTop + room());

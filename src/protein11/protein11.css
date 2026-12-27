@@ -926,6 +926,52 @@
 .p-foot h2 {
   font-size: clamp(34px, 4vw, 60px);
 }
+.p-names {
+  display: grid;
+  grid-template-columns: repeat(5, auto);
+  justify-content: space-between;
+  gap: 24px;
+  margin: clamp(30px, 4vw, 56px) 0 clamp(30px, 4vw, 52px);
+  text-align: left;
+}
+.p-names svg {
+  display: block;
+  height: 54px;
+  margin-left: -8px;
+  overflow: visible;
+}
+.p-foot .p-names h3 {
+  margin: 10px 0 4px;
+  font-size: 24px;
+  color: var(--red);
+}
+.p-foot .p-names p {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+@media (max-width: 1000px) {
+  .p-names {
+    display: block;
+    columns: 2;
+    column-gap: clamp(20px, 9vw, 96px);
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+  .p-names > div {
+    break-inside: avoid;
+    padding-bottom: 26px;
+  }
+  .p-names > div:nth-child(4) {
+    break-before: column;
+  }
+  .p-foot .p-names p {
+    font-size: clamp(17px, 4.900vw, 21px);
+    white-space: normal;
+  }
+}
 .p-foot p {
   max-width: 34em;
   margin: 18px auto 0;
