@@ -23,7 +23,7 @@ export const post = (path, body) =>
     .catch(() => ({}));
 export const line = (k, v) => (v ? `${k}: ${v}\n` : "");
 
-export const phone = (tel, still, { link, begin, reply }) => {
+export const phone = (tel, still, { link, hash, begin, reply }) => {
   const box = tel.querySelector(".msgs"),
     chips = tel.querySelector(".chips"),
     form = tel.querySelector(".wr1"),
@@ -153,6 +153,10 @@ export const phone = (tel, still, { link, begin, reply }) => {
       ring();
     }
   });
+  // A link straight to this chat, such as the brochure's QR code: the page's address ends in the hash.
+  const opened = () => hash && location.hash == hash && !tel.open && ring();
+  setTimeout(opened); // after the caller has its handle on this phone
+  addEventListener("hashchange", opened);
   shut.onclick = () => tel.close();
   tel.addEventListener("click", (e) => {
     if (e.target == tel) tel.close();

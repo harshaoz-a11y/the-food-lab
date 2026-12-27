@@ -134,6 +134,7 @@ export const chat = (still) => {
 
   const p = phone(document.getElementById("tel"), still, {
     link: /Fit Call/,
+    hash: "#book",
     reply,
     begin() {
       calendar = get("times").then((r) => r && r.days);
