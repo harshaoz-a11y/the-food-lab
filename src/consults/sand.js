@@ -16,7 +16,7 @@ gl_Position=vec4(p.x/r.x*2.-1.,1.-(p.y-o)/r.y*2.,0.,1.);z=g.x*k*(.8+.5*w);gl_Poi
 const FRAG = `precision mediump float;varying vec4 v;varying float z;void main(){vec2 p=(gl_PointCoord-.5)*(z*5.+1.);float d=length(p),h=max(0.,1.-d/(z*2.5));
 vec2 q=abs(p);float ray=z>5.?max(0.,1.-min(q.x,q.y)/(z*.13))*h*h:0.,a=v.a*min(1.,1.-smoothstep(z*.5-.5,z*.5+.6,d)+h*h*.22+ray);gl_FragColor=vec4(v.rgb*a,a);}`;
 const WORDS =
-  "header img,header a,h1 span,h2,h3 span,h4,.lede2,.idx span,.out,.goal,.keep,.parts dt,.parts dd,.dm p,.dm small,main li,summary,.faq p,.nb,.aft p,.i,footer p,footer .b a";
+  "header img,header a,h1 span,h2,h3 span,h4,.lede2,.said p,.ans p,.gls b,.gls .pen,.idx span,.out,.goal,.keep,.parts dt,.parts dd,.dm p,.dm small,main li,summary,.faq p,.nb,.aft p,.i,footer p,footer .b a";
 
 export const sand = (title, still) => {
   const box = document.createElement("div"),

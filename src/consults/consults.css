@@ -122,8 +122,8 @@ summary::-webkit-details-marker {
 .low2 {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 50px 8vw;
-  align-items: end;
+  gap: 50px 5.5vw;
+  align-items: start;
   margin-top: clamp(36px, 6vh, 74px);
   padding-bottom: 70px;
 }

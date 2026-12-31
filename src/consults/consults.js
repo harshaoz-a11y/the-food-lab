@@ -4,6 +4,7 @@ import { trackCallsToAction } from "../lib/analytics";
 import { chat } from "../notebook/chat";
 import { metals, reveal } from "../notebook/ink";
 import { cast } from "../notebook/man";
+import { glasses, shake } from "../notebook/shake";
 import { shine } from "../notebook/shine";
 import { sand } from "./sand";
 
@@ -11,10 +12,11 @@ const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const track = (name, params) => window.gtag?.("event", name, params);
 metals();
 
+document.getElementById("sips").innerHTML = glasses();
 // he stands on each picture without a word, a little fitter every time
 const man = cast(
   {},
-  { b1: 0, b2: 0.15, b3: 0.35, b4: 0.55, b5: 1, end: 1 },
+  { shake: 0, b1: 0, b2: 0.15, b3: 0.35, b4: 0.55, b5: 1, end: 1 },
   still,
 );
 
@@ -131,6 +133,7 @@ else {
   man.ready = true;
   man.where();
 }
+shake({ crew: man, still });
 chat(still);
 shine(".go,.do");
 sand(document.querySelector("h1 .built"), still);

@@ -1,0 +1,168 @@
+/* one milkshake, two names: a small scene beside the prices */
+.shk {
+  --g: 88px;
+  display: grid;
+  grid-template: "said sips" auto "ans sips" 1fr / minmax(0, 1fr) 244px;
+  gap: 18px 24px;
+}
+.said {
+  grid-area: said;
+}
+.shk h2 {
+  margin-bottom: 12px;
+  font-size: clamp(30px, 2.7vw, 42px);
+}
+.shk p {
+  font-size: 19px;
+  line-height: 1.42;
+  text-wrap: balance;
+}
+.sips {
+  grid-area: sips;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  /* his place is kept while the page loads, so nothing below jumps */
+  min-height: calc(var(--g) * 1.85 + 142px);
+}
+.gls {
+  position: relative;
+  text-align: center;
+}
+.gls .o {
+  width: var(--g);
+  margin: auto;
+}
+.gls b {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--g) * 0.84);
+  width: calc(var(--g) * 1.18);
+  margin-left: calc(var(--g) * -0.59);
+  padding: 0.18em 0 0.27em;
+  font: italic 400 calc(var(--g) * 0.31)/1.1 "IM Fell Double Pica", "EB Garamond", Georgia, serif;
+  background: linear-gradient(#fff, #fff 60%, #f1f7fc);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -1px 0 #c6d9e9,
+    0 1px 1px #7fa6c866,
+    0 12px 14px -9px #2f6c9f7a;
+  transform: rotate(-3deg);
+}
+.gls.treat b {
+  color: var(--red);
+  transform: rotate(2deg);
+}
+.gls .pen {
+  display: block;
+  margin-top: 8px;
+  font-size: 24px;
+  white-space: nowrap;
+}
+.gls.treat .pen {
+  color: var(--red);
+}
+.eq {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--g) * 0.24);
+  transform: translateX(-50%);
+  font: 400 calc(var(--g) * 0.66)/1 "IM Fell Double Pica", Georgia, serif;
+  color: var(--soft);
+}
+.lvl {
+  transition: transform 1.2s cubic-bezier(0.4, 0.1, 0.5, 1);
+}
+.a .diet .lvl,
+.b .treat .lvl {
+  transform: translateY(136px);
+}
+.js .sips .gls .pen {
+  clip-path: inset(-20% 100% -30% -5%);
+}
+.js .sips.a .diet .pen,
+.js .sips.b .treat .pen {
+  clip-path: inset(-20% -8% -30% -5%);
+  transition: clip-path 0.7s 1.15s linear;
+}
+.walk {
+  grid-column: 1;
+  margin-top: 4px;
+  transition: transform 0.85s cubic-bezier(0.45, 0.1, 0.55, 0.95);
+}
+.over .walk {
+  transform: translateX(100%);
+}
+.walk .lad {
+  width: 74px;
+  margin: auto;
+}
+.ans {
+  grid-area: ans;
+}
+.ans b {
+  font-weight: 500;
+}
+.ans summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-size: 17px;
+  font-style: italic;
+  color: var(--soft);
+}
+.ans summary .pl {
+  scale: 0.8;
+}
+.ans details p {
+  font-size: 17px;
+  color: var(--soft);
+  padding-bottom: 12px;
+}
+.low2 .shk + .crow .go {
+  margin-top: 14px;
+}
+.low2 .idx {
+  margin-top: 18px;
+}
+@media (min-width: 821px) and (max-width: 1180px) {
+  .shk {
+    grid-template: "said" "sips" "ans" / minmax(0, 1fr);
+  }
+  .sips {
+    max-width: 244px;
+  }
+}
+@media (max-width: 599px) {
+  .shk {
+    grid-template: "said" "sips" "ans" / minmax(0, 1fr);
+    gap: 14px;
+  }
+  .said br {
+    display: none;
+  }
+  .said p {
+    font-size: clamp(15px, 4.45vw, 19px);
+  }
+  .shk h2 {
+    margin-bottom: 6px;
+    font-size: 31px;
+  }
+  .sips {
+    --g: 78px;
+    max-width: 330px;
+  }
+  .gls .pen {
+    font-size: 27px;
+  }
+  .walk .lad {
+    width: 62px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shk * {
+    transition: none !important;
+  }
+}
